@@ -4,7 +4,7 @@ Tags: redirects, redirect loop, redirect chain, 301, seo
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -151,6 +151,14 @@ Rules are read in batches and analysed within a time budget. If a scan reaches t
 6. Leftover rules of an inactive plugin: review them, migrate them into an active plugin, or delete them.
 
 == Changelog ==
+
+= 1.3.1 =
+* Faster: front-end pages no longer read the plugin's settings from the database. Only wp-admin and WP-Cron check the scan schedule.
+* Faster: SEOPress and The SEO Framework redirects are counted in the database instead of loading every redirecting post, and the count is no longer capped at 100,000.
+* Faster scans: the posts of a batch are loaded in one query before their URLs are looked up (SEOPress, The SEO Framework, 301 Redirects and SmartCrawl).
+* Accessibility: screen readers announce an error in the fix, migrate and approval dialogs once instead of twice.
+* The health score label on the dashboard is one translatable sentence.
+* The Dashboard widget stays light, like the rest of wp-admin, also when your system uses dark mode.
 
 = 1.3.0 =
 * New: Fix for loops. Choose which URL in the loop should load; its rule is switched off and every other URL in the loop redirects straight to it.
