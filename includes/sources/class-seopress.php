@@ -48,7 +48,7 @@ final class Seopress implements Source, Writable, Purgeable {
 	 * {@inheritDoc}
 	 */
 	public function has_storage(): bool {
-		return $this->count() > 0;
+		return $this->has_rows();
 	}
 
 	/**
@@ -63,34 +63,69 @@ final class Seopress implements Source, Writable, Purgeable {
 	protected function redirect_rows( int $offset, int $limit, ?int $post_id = null ): array {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		return (array) $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT p.ID, v.meta_value AS `to`, t.meta_value AS code FROM %i p
-				INNER JOIN %i e ON e.post_id = p.ID AND e.meta_key = '_seopress_redirections_enabled' AND e.meta_value = 'yes'
-				INNER JOIN %i v ON v.post_id = p.ID AND v.meta_key = '_seopress_redirections_value' AND v.meta_value <> ''
-				LEFT JOIN %i t ON t.post_id = p.ID AND t.meta_key = '_seopress_redirections_type'
-				LEFT JOIN %i l ON l.post_id = p.ID AND l.meta_key = '_seopress_redirections_logged_status'
-				WHERE p.post_status = 'publish' AND ( l.meta_value IS NULL OR l.meta_value <> 'only_logged_in' ) AND ( %d = 0 OR p.ID = %d )
-				ORDER BY p.ID LIMIT %d OFFSET %d",
-				$wpdb->posts,
-				$wpdb->postmeta,
-				$wpdb->postmeta,
-				$wpdb->postmeta,
-				$wpdb->postmeta,
-				(int) $post_id,
-				(int) $post_id,
-				$limit,
-				$offset
-			)
-		);
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Prepared in query().
+		return (array) $wpdb->get_results( $this->query( 'p.ID, v.meta_value AS `to`, t.meta_value AS code', 'ORDER BY p.ID LIMIT %d OFFSET %d', [ $limit, $offset ], $post_id ) );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function count(): int {
-		return count( $this->redirect_rows( 0, 100000 ) );
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Prepared in query().
+		return (int) $wpdb->get_var( $this->query( 'COUNT(*)' ) );
+	}
+
+	/**
+	 * Whether at least one redirecting post exists, without counting them all.
+	 *
+	 * @return bool
+	 */
+	protected function has_rows(): bool {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Prepared in query().
+		return (bool) $wpdb->get_var( $this->query( '1', 'LIMIT 1' ) );
+	}
+
+	/**
+	 * Prepared query over the redirecting posts; rows, count and existence share the same joins.
+	 *
+	 * @param string   $select    Fixed SELECT list (never user input).
+	 * @param string   $tail      Fixed ORDER/LIMIT clause with placeholders.
+	 * @param array    $tail_args Values for the tail placeholders.
+	 * @param int|null $post_id   Only this post.
+	 *
+	 * @return string
+	 */
+	private function query( string $select, string $tail = '', array $tail_args = [], ?int $post_id = null ): string {
+		global $wpdb;
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $select and $tail are fixed strings from this class; the values are passed as one array.
+		$sql = $wpdb->prepare(
+			"SELECT {$select} FROM %i p
+				INNER JOIN %i e ON e.post_id = p.ID AND e.meta_key = '_seopress_redirections_enabled' AND e.meta_value = 'yes'
+				INNER JOIN %i v ON v.post_id = p.ID AND v.meta_key = '_seopress_redirections_value' AND v.meta_value <> ''
+				LEFT JOIN %i t ON t.post_id = p.ID AND t.meta_key = '_seopress_redirections_type'
+				LEFT JOIN %i l ON l.post_id = p.ID AND l.meta_key = '_seopress_redirections_logged_status'
+				WHERE p.post_status = 'publish' AND ( l.meta_value IS NULL OR l.meta_value <> 'only_logged_in' ) AND ( %d = 0 OR p.ID = %d ) {$tail}",
+			array_merge(
+				[
+					$wpdb->posts,
+					$wpdb->postmeta,
+					$wpdb->postmeta,
+					$wpdb->postmeta,
+					$wpdb->postmeta,
+					(int) $post_id,
+					(int) $post_id,
+				],
+				$tail_args
+			)
+		);
+		// phpcs:enable
+
+		return $sql;
 	}
 
 	/**

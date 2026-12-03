@@ -103,7 +103,7 @@ const RuleRow = ({ rule, slug, target }: { rule: LeftoverRule; slug: string; tar
 						{__('Delete', 'onehop-redirect-checker')}
 					</Button>
 				)}
-				{error && <span className="rdi-migrate__error" role="alert">{error}</span>}
+				{error && <span className="rdi-migrate__error">{error}</span>}
 			</td>
 		</tr>
 		{'expand' === rule.status && (
@@ -253,7 +253,7 @@ const LeftoverModal = ({ leftover, targets, onClose }: { leftover: Leftover; tar
 			)}
 
 			{result && <p className="rdi-migrate__result">{result}</p>}
-			{error && <p className="rdi-migrate__error" role="alert">{error}</p>}
+			{error && <p className="rdi-migrate__error">{error}</p>}
 
 			<div className="rdi-migrate__footer">
 				{confirmingPurge ? (

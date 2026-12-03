@@ -61,7 +61,7 @@ export const Banner = ({ others, latest, running, onScan }: Props) => {
 				</Button>
 
 				<div className={`rdi-gauge is-${band}`}>
-					<svg viewBox="0 0 100 100" role="img" aria-label={null === score ? __('No scan yet', 'onehop-redirect-checker') : `${__('Health score', 'onehop-redirect-checker')}: ${score}/100, ${healthLabel(score)}`}>
+					<svg viewBox="0 0 100 100" role="img" aria-label={null === score ? __('No scan yet', 'onehop-redirect-checker') : sprintf(/* translators: 1: score 0–100, 2: health status. */ __('Health score: %1$d/100, %2$s', 'onehop-redirect-checker'), score, healthLabel(score))}>
 						<circle cx="50" cy="50" r={RADIUS} className="rdi-gauge__track" />
 						<circle cx="50" cy="50" r={RADIUS} className="rdi-gauge__fill" strokeDasharray={CIRCUMFERENCE} strokeDashoffset={CIRCUMFERENCE * (1 - (score ?? 0) / 100)} transform="rotate(-90 50 50)" />
 					</svg>

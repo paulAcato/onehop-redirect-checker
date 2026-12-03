@@ -1,8 +1,8 @@
 /*
  * Onehop Redirect Checker: the Dashboard widget (admin/class-dashboard-widget.php).
  * Plain CSS: it loads on the Dashboard only, without the app's stylesheet. The colours are those of
- * our screen's light and dark schemes (assets/styles/base/_theme.scss); the inside of the widget
- * follows the system's colour scheme, as our screen does.
+ * our screen's light scheme (assets/styles/base/_theme.scss). The widget stays light like the rest of
+ * wp-admin, which has no dark scheme; only the contrast and forced-colours preferences adjust it.
  */
 
 #onehop-redirect-checker .inside {
@@ -30,26 +30,6 @@
 	color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-	#onehop-redirect-checker .inside {
-		--rdi-w-surface: hsl(222deg 16% 14%);
-		--rdi-w-ink: hsl(220deg 20% 94%);
-		--rdi-w-ink-secondary: hsl(220deg 12% 80%);
-		--rdi-w-hairline: hsl(220deg 12% 26%);
-		--rdi-w-border-strong: hsl(220deg 10% 46%);
-		--rdi-w-accent: hsl(226deg 90% 74%);
-		--rdi-w-accent-hover: hsl(226deg 90% 82%);
-		--rdi-w-on-accent: hsl(226deg 50% 12%);
-		--rdi-w-spark: hsl(220deg 10% 50%);
-		--rdi-w-good-text: hsl(130deg 55% 62%);
-		--rdi-w-bad-text: hsl(0deg 90% 78%);
-		--rdi-w-critical: hsl(0deg 70% 62%);
-		--rdi-w-warning: hsl(42deg 95% 60%);
-
-		color-scheme: dark;
-	}
-}
-
 @media (prefers-contrast: more) {
 	#onehop-redirect-checker .inside {
 		--rdi-w-ink-secondary: hsl(0deg 0% 18%);
@@ -57,16 +37,6 @@
 		--rdi-w-accent: hsl(229deg 80% 40%);
 		--rdi-w-accent-hover: hsl(229deg 80% 32%);
 		--rdi-w-spark: hsl(0deg 0% 35%);
-	}
-}
-
-@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
-	#onehop-redirect-checker .inside {
-		--rdi-w-ink-secondary: hsl(0deg 0% 90%);
-		--rdi-w-hairline: hsl(0deg 0% 60%);
-		--rdi-w-accent: hsl(226deg 100% 82%);
-		--rdi-w-accent-hover: hsl(226deg 100% 90%);
-		--rdi-w-spark: hsl(0deg 0% 75%);
 	}
 }
 

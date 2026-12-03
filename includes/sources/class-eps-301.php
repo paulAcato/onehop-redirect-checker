@@ -108,6 +108,10 @@ final class Eps_301 implements Source, Writable, Purgeable {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, url_from, url_to, status, type FROM %i WHERE status <> 'inactive' ORDER BY id LIMIT %d OFFSET %d", $this->table(), $limit, $offset ) );
 
+		// One query for the whole batch instead of one per get_permalink().
+		$post_ids = array_map( static fn( object $row ): int => (int) $row->url_to, array_filter( $rows, static fn( object $row ): bool => 'post' === $row->type || is_numeric( $row->url_to ) ) );
+		_prime_post_caches( $post_ids, false, false );
+
 		return array_values( array_filter( array_map( [ $this, 'to_rule' ], $rows ) ) );
 	}
 

@@ -37,7 +37,12 @@ trait Per_Post_Redirects {
 	 * @return Rule[]
 	 */
 	public function rules( int $offset, int $limit ): array {
-		return array_values( array_filter( array_map( [ $this, 'post_rule' ], $this->redirect_rows( $offset, $limit ) ) ) );
+		$rows = $this->redirect_rows( $offset, $limit );
+
+		// One query for the whole batch instead of one per get_permalink().
+		_prime_post_caches( array_map( static fn( object $row ): int => (int) $row->ID, $rows ), false, false );
+
+		return array_values( array_filter( array_map( [ $this, 'post_rule' ], $rows ) ) );
 	}
 
 	/**
