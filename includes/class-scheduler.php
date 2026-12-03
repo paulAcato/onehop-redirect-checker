@@ -42,9 +42,16 @@ final class Scheduler extends Singleton {
 	/**
 	 * Scheduled event exists exactly when scheduling is on (cheap: the cron array is autoloaded).
 	 *
+	 * Only in the admin and during cron: the settings option is not autoloaded, so reading it on
+	 * front-end requests would add a query to every page view.
+	 *
 	 * @return void
 	 */
 	public static function ensure(): void {
+		if ( ! is_admin() && ! wp_doing_cron() ) {
+			return;
+		}
+
 		if ( ! Installer::is_installed() ) {
 			return;
 		}

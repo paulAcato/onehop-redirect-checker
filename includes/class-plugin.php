@@ -1,6 +1,6 @@
 <?php
 /**
- * Main plugin class: wires everything. Nothing runs on front-end requests except the cleanup cron.
+ * Main plugin class: wires everything. Nothing reads the database on front-end requests except the cleanup cron.
  *
  * @package Onehop\RedirectChecker
  */

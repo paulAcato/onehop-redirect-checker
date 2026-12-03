@@ -66,7 +66,7 @@ export const FlushApproval = ({ request }: { request: FlushRequest }) => {
 			<p className="rdi-muted">
 				{sprintf(/* translators: %s: date and time. */ __('If you did not ask for this, decline it. The request expires at %s.', 'onehop-redirect-checker'), dateTime(request.expires))}
 			</p>
-			{error && <p className="rdi-migrate__error" role="alert">{error}</p>}
+			{error && <p className="rdi-migrate__error">{error}</p>}
 			<div className="rdi-approval__buttons">
 				<Button __next40pxDefaultSize variant="secondary" disabled={busy} accessibleWhenDisabled isBusy={decline.busy} onClick={() => act('decline')}>
 					{__('Decline', 'onehop-redirect-checker')}

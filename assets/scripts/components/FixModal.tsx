@@ -115,7 +115,7 @@ export const FixModal = ({ fix, busy, error, onApply, onClose }: Props) => {
 				<p className="rdi-fix__note">{__('Afterwards, use “Verify live” to check that the chosen URL shows a page.', 'onehop-redirect-checker')}</p>
 			)}
 
-			{error && <p className="rdi-migrate__error" role="alert">{error}</p>}
+			{error && <p className="rdi-migrate__error">{error}</p>}
 
 			<div className="rdi-migrate__footer">
 				<div className="rdi-migrate__buttons">

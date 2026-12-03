@@ -44,7 +44,7 @@ final class Seo_Framework implements Source, Writable {
 	 * {@inheritDoc}
 	 */
 	public function has_storage(): bool {
-		return $this->is_available() && $this->count() > 0;
+		return $this->is_available() && $this->has_rows();
 	}
 
 	/**
@@ -59,28 +59,63 @@ final class Seo_Framework implements Source, Writable {
 	protected function redirect_rows( int $offset, int $limit, ?int $post_id = null ): array {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		return (array) $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT p.ID, m.meta_value AS `to`, 301 AS code FROM %i p
-				INNER JOIN %i m ON m.post_id = p.ID AND m.meta_key = 'redirect' AND m.meta_value <> ''
-				WHERE p.post_status = 'publish' AND ( %d = 0 OR p.ID = %d )
-				ORDER BY p.ID LIMIT %d OFFSET %d",
-				$wpdb->posts,
-				$wpdb->postmeta,
-				(int) $post_id,
-				(int) $post_id,
-				$limit,
-				$offset
-			)
-		);
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Prepared in query().
+		return (array) $wpdb->get_results( $this->query( 'p.ID, m.meta_value AS `to`, 301 AS code', 'ORDER BY p.ID LIMIT %d OFFSET %d', [ $limit, $offset ], $post_id ) );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function count(): int {
-		return count( $this->redirect_rows( 0, 100000 ) );
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Prepared in query().
+		return (int) $wpdb->get_var( $this->query( 'COUNT(*)' ) );
+	}
+
+	/**
+	 * Whether at least one redirecting post exists, without counting them all.
+	 *
+	 * @return bool
+	 */
+	protected function has_rows(): bool {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Prepared in query().
+		return (bool) $wpdb->get_var( $this->query( '1', 'LIMIT 1' ) );
+	}
+
+	/**
+	 * Prepared query over the redirecting posts; rows, count and existence share the same joins.
+	 *
+	 * @param string   $select    Fixed SELECT list (never user input).
+	 * @param string   $tail      Fixed ORDER/LIMIT clause with placeholders.
+	 * @param array    $tail_args Values for the tail placeholders.
+	 * @param int|null $post_id   Only this post.
+	 *
+	 * @return string
+	 */
+	private function query( string $select, string $tail = '', array $tail_args = [], ?int $post_id = null ): string {
+		global $wpdb;
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $select and $tail are fixed strings from this class; the values are passed as one array.
+		$sql = $wpdb->prepare(
+			"SELECT {$select} FROM %i p
+				INNER JOIN %i m ON m.post_id = p.ID AND m.meta_key = 'redirect' AND m.meta_value <> ''
+				WHERE p.post_status = 'publish' AND ( %d = 0 OR p.ID = %d ) {$tail}",
+			array_merge(
+				[
+					$wpdb->posts,
+					$wpdb->postmeta,
+					(int) $post_id,
+					(int) $post_id,
+				],
+				$tail_args
+			)
+		);
+		// phpcs:enable
+
+		return $sql;
 	}
 
 	/**

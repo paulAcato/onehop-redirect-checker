@@ -105,6 +105,16 @@ final class Smartcrawl implements Source, Writable, Purgeable {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id, source, destination, type, options FROM %i WHERE type BETWEEN 300 AND 399 ORDER BY id LIMIT %d OFFSET %d', $this->table(), $limit, $offset ) );
 
+		// One query for the whole batch instead of one per get_permalink().
+		$post_ids = [];
+		foreach ( $rows as $row ) {
+			$destination = json_decode( (string) $row->destination, true );
+			if ( is_array( $destination ) && ! empty( $destination['id'] ) ) {
+				$post_ids[] = (int) $destination['id'];
+			}
+		}
+		_prime_post_caches( $post_ids, false, false );
+
 		return array_values( array_filter( array_map( [ $this, 'to_rule' ], $rows ) ) );
 	}
 
