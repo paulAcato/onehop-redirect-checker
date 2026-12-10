@@ -162,10 +162,23 @@ final class Rest_Controller extends Singleton {
 						'sanitize_callback' => 'absint',
 					],
 					// Loop fix: which of the loop's rules keeps its URL as the page that loads.
+					// Conflict fix: which rule stays.
 					'keep' => [
 						'type'    => 'integer',
 						'minimum' => 0,
 						'default' => 0,
+					],
+					// Fix by choice: point the rule to `to`, or switch it off.
+					'mode' => [
+						'type'    => 'string',
+						'enum'    => [ '', 'retarget', 'disable' ],
+						'default' => '',
+					],
+					// Checked by the Fixer (a path or URL on this site), so not sanitised here.
+					'to'   => [
+						'type'      => 'string',
+						'default'   => '',
+						'maxLength' => 2048,
 					],
 				],
 			]
@@ -585,7 +598,7 @@ final class Rest_Controller extends Singleton {
 	 */
 	public function apply_fix( WP_REST_Request $request ) {
 		try {
-			return new WP_REST_Response( Fixer::apply( (int) $request['id'], (int) $request['keep'] ) );
+			return new WP_REST_Response( Fixer::apply( (int) $request['id'], (int) $request['keep'], (string) $request['mode'], (string) $request['to'] ) );
 		} catch ( \RuntimeException $error ) {
 			return new WP_Error( 'onehop_redirect_checker_fix_failed', $error->getMessage(), [ 'status' => in_array( $error->getCode(), [ 400, 409 ], true ) ? $error->getCode() : 500 ] );
 		}

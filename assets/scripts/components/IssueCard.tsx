@@ -2,18 +2,18 @@ import { Button } from '@wordpress/components';
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { speak } from '@wordpress/a11y';
 import { __, _n, _x, sprintf } from '@wordpress/i18n';
-import { seen, tool } from '@wordpress/icons';
+import { pencil, seen, tool } from '@wordpress/icons';
 import { invalidate, errorMessage, isAbort, route } from '../api/client';
 import { useMutation } from '../api/hooks';
-import type { Fix, Fixed, Issue, LiveResult as Result } from '../api/types';
-import { relative } from '../lib/format';
+import type { Fix, FixChoice, Fixed, Issue, LiveResult as Result } from '../api/types';
+import { relative, safeHref } from '../lib/format';
 import { typeMeta } from '../lib/meta';
 import { FixModal, NO_DISABLE } from './FixModal';
 import { HopPath } from './HopPath';
 import { LiveResult } from './LiveResult';
 import { SeverityBadge } from './SeverityBadge';
 
-/** Chains and loops change several rules: they are reviewed in a modal, the rest inline. */
+/** Fixes that change several rules or need a choice are reviewed in a modal; a switch-off inline. */
 const inModal = (fix: Fix): boolean => 'disable' !== fix.action;
 
 /** What a switch-off fix will do, in words, for the inline confirmation. */
@@ -27,7 +27,16 @@ const describe = (fix: Fix): string => {
 		: sprintf(/* translators: 1: source URL, 2: plugin. */ __('Switch off the rule for %1$s in %2$s? You can switch it back on there.', 'onehop-redirect-checker'), first.from, first.label);
 };
 
-const fixLabel = (fix: Fix): string => (inModal(fix) ? _x('Fix', 'button: fix a redirect chain or loop', 'onehop-redirect-checker') : __('Switch off rule', 'onehop-redirect-checker'));
+const siteUrl = window.onehopRedirectChecker?.siteUrl ?? window.location.origin;
+
+/** Without an automatic fix (pattern rules, plugins we can't write): where to edit the first rule. */
+const editLink = (issue: Issue): { href: string; label: string } | null => {
+	const hop = issue.hops.find((item) => item.rule.edit);
+	const href = hop ? safeHref(hop.rule.edit, siteUrl) : undefined;
+	return hop && href ? { href, label: hop.rule.label } : null;
+};
+
+const fixLabel = (fix: Fix): string => (inModal(fix) ? _x('Fix', 'button: fix a redirect issue', 'onehop-redirect-checker') : __('Switch off rule', 'onehop-redirect-checker'));
 
 export const IssueCard = ({ issue }: { issue: Issue }) => {
 	const [live, setLive] = useState<Result | null>(issue.live);
@@ -37,6 +46,7 @@ export const IssueCard = ({ issue }: { issue: Issue }) => {
 	const check_ = useMutation<Result[]>();
 	const apply = useMutation<Fixed>();
 	const meta = typeMeta(issue.type);
+	const edit = issue.fix ? null : editLink(issue);
 	const errorId = `rdi-issue-error-${issue.id}`;
 
 	// Keep focus where the user is when the inline confirmation swaps the buttons (2.4.3).
@@ -79,10 +89,10 @@ export const IssueCard = ({ issue }: { issue: Issue }) => {
 		}
 	};
 
-	const applyFix = async (keep = 0) => {
+	const applyFix = async (choice: FixChoice = { keep: 0, mode: '', to: '' }) => {
 		setError(null);
 		try {
-			const result = await apply.run(route(`/issues/${issue.id}/fix`), 'POST', { keep });
+			const result = await apply.run(route(`/issues/${issue.id}/fix`), 'POST', { ...choice });
 			setFixed(result);
 			setConfirming(false);
 			// The fix took the issue off the scan's counts and score: reload the tiles, charts and
@@ -144,6 +154,11 @@ export const IssueCard = ({ issue }: { issue: Issue }) => {
 					{issue.fix && (
 						<Button ref={triggerRef} variant="primary" size="compact" icon={tool} onClick={() => setConfirming(true)} aria-describedby={error ? errorId : undefined}>
 							{fixLabel(issue.fix)}
+						</Button>
+					)}
+					{edit && (
+						<Button variant="secondary" size="compact" icon={pencil} href={edit.href}>
+							{sprintf(/* translators: %s: plugin name. */ __('Edit in %s', 'onehop-redirect-checker'), edit.label)}
 						</Button>
 					)}
 					{error && !confirming && <span className="rdi-issue__error" id={errorId}>{error}</span>}
