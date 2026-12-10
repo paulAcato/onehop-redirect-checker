@@ -52,36 +52,7 @@ final class Rest_Controller extends Singleton {
 				'methods'             => WP_REST_Server::READABLE,
 				'permission_callback' => $manage,
 				'callback'            => [ $this, 'issues' ],
-				'args'                => [
-					'scan'     => [
-						'type'              => 'integer',
-						'minimum'           => 0,
-						'default'           => 0,
-						'sanitize_callback' => 'absint',
-					],
-					'types'    => [
-						'type'    => 'array',
-						'items'   => [
-							'type' => 'string',
-							'enum' => Analyzer::TYPES,
-						],
-						'default' => [],
-					],
-					'plugin'   => [
-						'type'              => 'string',
-						'default'           => '',
-						'sanitize_callback' => 'sanitize_key',
-					],
-					'search'   => [
-						'type'              => 'string',
-						'default'           => '',
-						'maxLength'         => 200,
-						'sanitize_callback' => 'sanitize_text_field',
-					],
-					'regex'    => [
-						'type'    => 'boolean',
-						'default' => false,
-					],
+				'args'                => self::issue_filter_args() + [
 					'page'     => [
 						'type'    => 'integer',
 						'minimum' => 1,
@@ -92,6 +63,38 @@ final class Rest_Controller extends Singleton {
 						'minimum' => 1,
 						'maximum' => 100,
 						'default' => 20,
+					],
+				],
+			]
+		);
+
+		// Fix in one go: the open issues in the list's filter whose fix needs no choice (preview),
+		// then exactly those IDs (apply).
+		register_rest_route(
+			self::NAMESPACE,
+			'/issues/bulk-fix',
+			[
+				[
+					'methods'             => WP_REST_Server::READABLE,
+					'permission_callback' => $manage,
+					'callback'            => [ $this, 'bulk_fix_preview' ],
+					'args'                => self::issue_filter_args(),
+				],
+				[
+					'methods'             => WP_REST_Server::CREATABLE,
+					'permission_callback' => $manage,
+					'callback'            => [ $this, 'bulk_fix' ],
+					'args'                => [
+						'ids' => [
+							'type'     => 'array',
+							'items'    => [
+								'type'    => 'integer',
+								'minimum' => 1,
+							],
+							'minItems' => 1,
+							'maxItems' => Fixer::BULK_MAX,
+							'required' => true,
+						],
 					],
 				],
 			]
@@ -162,10 +165,23 @@ final class Rest_Controller extends Singleton {
 						'sanitize_callback' => 'absint',
 					],
 					// Loop fix: which of the loop's rules keeps its URL as the page that loads.
+					// Conflict fix: which rule stays.
 					'keep' => [
 						'type'    => 'integer',
 						'minimum' => 0,
 						'default' => 0,
+					],
+					// Fix by choice: point the rule to `to`, or switch it off.
+					'mode' => [
+						'type'    => 'string',
+						'enum'    => [ '', 'retarget', 'disable' ],
+						'default' => '',
+					],
+					// Checked by the Fixer (a path or URL on this site), so not sanitised here.
+					'to'   => [
+						'type'      => 'string',
+						'default'   => '',
+						'maxLength' => 2048,
 					],
 				],
 			]
@@ -577,6 +593,88 @@ final class Rest_Controller extends Singleton {
 	}
 
 	/**
+	 * Arguments that filter the issue list (also used to pick the issues to fix in one go).
+	 *
+	 * @return array<string, array>
+	 */
+	private static function issue_filter_args(): array {
+		return [
+			'scan'   => [
+				'type'              => 'integer',
+				'minimum'           => 0,
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
+			],
+			'types'  => [
+				'type'    => 'array',
+				'items'   => [
+					'type' => 'string',
+					'enum' => Analyzer::TYPES,
+				],
+				'default' => [],
+			],
+			'plugin' => [
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => 'sanitize_key',
+			],
+			'search' => [
+				'type'              => 'string',
+				'default'           => '',
+				'maxLength'         => 200,
+				'sanitize_callback' => 'sanitize_text_field',
+			],
+			'regex'  => [
+				'type'    => 'boolean',
+				'default' => false,
+			],
+		];
+	}
+
+	/**
+	 * Fix in one go, preview: the open issues in the filter whose fix needs no choice.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 *
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function bulk_fix_preview( WP_REST_Request $request ) {
+		$error = $this->not_installed();
+		if ( $error ) {
+			return $error;
+		}
+
+		$scan_id = (int) $request['scan'];
+		if ( ! $scan_id ) {
+			$latest  = Log_Repository::latest_scan();
+			$scan_id = $latest ? $latest['id'] : 0;
+		}
+
+		try {
+			$items = $scan_id ? Log_Repository::bulk_fixable( $scan_id, array_map( 'strval', (array) $request['types'] ), (string) $request['plugin'], (string) $request['search'], (bool) $request['regex'], Fixer::BULK_MAX ) : [];
+		} catch ( \InvalidArgumentException $e ) {
+			return new WP_Error( 'onehop_redirect_checker_invalid_regex', $e->getMessage(), [ 'status' => 400 ] );
+		}
+
+		return new WP_REST_Response( [ 'items' => $items ] );
+	}
+
+	/**
+	 * Fix in one go: apply the fixes of the given issues.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 *
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function bulk_fix( WP_REST_Request $request ) {
+		try {
+			return new WP_REST_Response( Fixer::apply_many( array_map( 'intval', (array) $request['ids'] ) ) );
+		} catch ( \RuntimeException $error ) {
+			return new WP_Error( 'onehop_redirect_checker_fix_failed', $error->getMessage(), [ 'status' => 409 ] );
+		}
+	}
+
+	/**
 	 * Apply an issue's automatic fix.
 	 *
 	 * @param WP_REST_Request $request Request.
@@ -585,7 +683,7 @@ final class Rest_Controller extends Singleton {
 	 */
 	public function apply_fix( WP_REST_Request $request ) {
 		try {
-			return new WP_REST_Response( Fixer::apply( (int) $request['id'], (int) $request['keep'] ) );
+			return new WP_REST_Response( Fixer::apply( (int) $request['id'], (int) $request['keep'], (string) $request['mode'], (string) $request['to'] ) );
 		} catch ( \RuntimeException $error ) {
 			return new WP_Error( 'onehop_redirect_checker_fix_failed', $error->getMessage(), [ 'status' => in_array( $error->getCode(), [ 400, 409 ], true ) ? $error->getCode() : 500 ] );
 		}

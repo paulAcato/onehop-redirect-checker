@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Onehop Redirect Checker 1.3.2\n"
+"Project-Id-Version: Onehop Redirect Checker 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/onehop-redirect-checker\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T13:26:50+00:00\n"
+"POT-Creation-Date: 2026-12-10T13:48:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: onehop-redirect-checker\n"
@@ -56,60 +56,60 @@ msgid "Settings"
 msgstr ""
 
 #: admin/class-dashboard-widget.php:115
-#: dist/onehop-redirect-checker.BhJLft9L.js:424
-#: dist/onehop-redirect-checker.BhJLft9L.js:3883
+#: dist/onehop-redirect-checker.AKGT3pZT.js:424
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4197
 msgid "Loops"
 msgstr ""
 
 #: admin/class-dashboard-widget.php:116
-#: dist/onehop-redirect-checker.BhJLft9L.js:425
-#: dist/onehop-redirect-checker.BhJLft9L.js:3888
+#: dist/onehop-redirect-checker.AKGT3pZT.js:425
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4202
 msgid "Chains"
 msgstr ""
 
 #: admin/class-dashboard-widget.php:117
-#: dist/onehop-redirect-checker.BhJLft9L.js:426
+#: dist/onehop-redirect-checker.AKGT3pZT.js:426
 msgid "Conflicts"
 msgstr ""
 
 #: admin/class-dashboard-widget.php:118
-#: dist/onehop-redirect-checker.BhJLft9L.js:427
+#: dist/onehop-redirect-checker.AKGT3pZT.js:427
 msgctxt "issue group"
 msgid "Unnecessary"
 msgstr ""
 
 #: admin/class-dashboard-widget.php:119
-#: dist/onehop-redirect-checker.BhJLft9L.js:428
+#: dist/onehop-redirect-checker.AKGT3pZT.js:428
 msgctxt "issue group"
 msgid "Broken"
 msgstr ""
 
 #: admin/class-dashboard-widget.php:144
-#: dist/onehop-redirect-checker.BhJLft9L.js:461
+#: dist/onehop-redirect-checker.AKGT3pZT.js:461
 msgctxt "health status of the redirects"
 msgid "Healthy"
 msgstr ""
 
 #: admin/class-dashboard-widget.php:148
-#: dist/onehop-redirect-checker.BhJLft9L.js:462
+#: dist/onehop-redirect-checker.AKGT3pZT.js:462
 msgctxt "health status of the redirects"
 msgid "Needs attention"
 msgstr ""
 
 #: admin/class-dashboard-widget.php:149
-#: dist/onehop-redirect-checker.BhJLft9L.js:463
+#: dist/onehop-redirect-checker.AKGT3pZT.js:463
 msgctxt "health status of the redirects"
 msgid "Critical"
 msgstr ""
 
 #: admin/class-dashboard-widget.php:162
-#: dist/onehop-redirect-checker.BhJLft9L.js:3520
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3834
 msgid "No change"
 msgstr ""
 
 #. translators: %s: signed change, e.g. +2.
 #: admin/class-dashboard-widget.php:170
-#: dist/onehop-redirect-checker.BhJLft9L.js:3522
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3836
 #, php-format,js-format
 msgid "%s since last scan"
 msgstr ""
@@ -144,13 +144,13 @@ msgstr ""
 
 #. translators: 1: score 0–100, 2: health status.
 #: admin/class-dashboard-widget.php:221
-#: dist/onehop-redirect-checker.BhJLft9L.js:1188
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1200
 #, php-format,js-format
 msgid "Health score: %1$d/100, %2$s"
 msgstr ""
 
 #: admin/class-dashboard-widget.php:233
-#: dist/onehop-redirect-checker.BhJLft9L.js:3897
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4211
 msgid "Last scan"
 msgstr ""
 
@@ -218,12 +218,12 @@ msgctxt "plugin action link"
 msgid "Start walkthrough"
 msgstr ""
 
-#: includes/analysis/class-analyzer.php:131
+#: includes/analysis/class-analyzer.php:163
 msgid "This regular expression is invalid, so the rule never fires. Fix or remove it."
 msgstr ""
 
 #. translators: 1: number of rules, 2: plugin that wins.
-#: includes/analysis/class-analyzer.php:165
+#: includes/analysis/class-analyzer.php:199
 #, php-format
 msgid "%1$d rule redirects this URL to the same target. Keep the one in %2$s and remove the others."
 msgid_plural "%1$d rules redirect this URL to the same target. Keep the one in %2$s and remove the others."
@@ -231,21 +231,21 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of rules, 2: number of targets. Labels with a colon, so no plural forms are needed.
-#: includes/analysis/class-analyzer.php:184
+#: includes/analysis/class-analyzer.php:218
 #, php-format
 msgid "These rules send this URL to different targets (rules: %1$d, targets: %2$d); which one wins depends on plugin load order. Keep one rule."
 msgstr ""
 
-#: includes/analysis/class-analyzer.php:225
+#: includes/analysis/class-analyzer.php:278
 msgid "This rule redirects a URL to itself: an endless loop. Remove it."
 msgstr ""
 
-#: includes/analysis/class-analyzer.php:226
+#: includes/analysis/class-analyzer.php:279
 msgid "Source and target differ only in case, trailing slash or encoding. Depending on the plugin this loops or does nothing. Remove it."
 msgstr ""
 
 #. translators: 1: source URL, 2: final URL, 3: number of hops.
-#: includes/analysis/class-analyzer.php:269
+#: includes/analysis/class-analyzer.php:324
 #, php-format
 msgid "Visitors and crawlers take %3$d hop. Point %1$s straight to %2$s."
 msgid_plural "Visitors and crawlers take %3$d hops. Point %1$s straight to %2$s."
@@ -253,32 +253,32 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: list of plugins.
-#: includes/analysis/class-analyzer.php:371
+#: includes/analysis/class-analyzer.php:446
 #, php-format
 msgid "Endless loop across %s. Visitors get \"too many redirects\". Break the loop by changing or removing one of these rules."
 msgstr ""
 
-#: includes/analysis/class-analyzer.php:374
+#: includes/analysis/class-analyzer.php:449
 msgid "Endless loop. Visitors get \"too many redirects\". Break the loop by changing or removing one of these rules."
 msgstr ""
 
 #. translators: %s: source URL.
-#: includes/analysis/class-analyzer.php:388
+#: includes/analysis/class-analyzer.php:463
 #, php-format
-msgid "%s ends up in a redirect loop. Point it to a page that loads."
+msgid "%s ends up in a redirect loop. Point it to a page that loads, or fix the loop first."
 msgstr ""
 
-#: includes/analysis/class-analyzer.php:436
+#: includes/analysis/class-analyzer.php:512
 msgid "WordPress already redirects this old slug to the post's current URL. This rule can be removed."
 msgstr ""
 
 #. translators: %s: post title.
-#: includes/analysis/class-analyzer.php:475
+#: includes/analysis/class-analyzer.php:551
 #, php-format
 msgid "This URL belongs to the published \"%s\", which visitors can no longer reach. Remove the redirect, or unpublish the content."
 msgstr ""
 
-#: includes/analysis/class-analyzer.php:508
+#: includes/analysis/class-analyzer.php:584
 msgid "The final target doesn't match a post, page or term, so it probably shows a 404. Run a live check to confirm."
 msgstr ""
 
@@ -340,7 +340,7 @@ msgid "Whether scans run on a schedule at all."
 msgstr ""
 
 #: includes/class-abilities.php:244
-#: dist/onehop-redirect-checker.BhJLft9L.js:3112
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3407
 msgid "Frequency"
 msgstr ""
 
@@ -478,7 +478,7 @@ msgid "Scans deleted, or that would be deleted."
 msgstr ""
 
 #: includes/class-abilities.php:327
-#: dist/onehop-redirect-checker.BhJLft9L.js:2154
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2411
 msgid "Changes"
 msgstr ""
 
@@ -521,7 +521,7 @@ msgid "When the scan finished (ISO 8601, UTC)."
 msgstr ""
 
 #: includes/class-abilities.php:468
-#: dist/onehop-redirect-checker.BhJLft9L.js:2844
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3139
 msgid "Status"
 msgstr ""
 
@@ -622,8 +622,8 @@ msgid "Every hop: URL → (status code, plugin) URL → …"
 msgstr ""
 
 #: includes/class-abilities.php:484
-#: dist/onehop-redirect-checker.BhJLft9L.js:2169
-#: dist/onehop-redirect-checker.BhJLft9L.js:2645
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2426
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2940
 msgid "Plugin"
 msgstr ""
 
@@ -650,8 +650,8 @@ msgid "Whether Apply fix is available on the dashboard (Tools → %s)."
 msgstr ""
 
 #: includes/class-abilities.php:494
-#: dist/onehop-redirect-checker.BhJLft9L.js:2604
-#: dist/onehop-redirect-checker.BhJLft9L.js:2839
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2893
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3134
 msgid "Issues"
 msgstr ""
 
@@ -671,45 +671,70 @@ msgstr ""
 msgid "This request involves personal data, such as names or e-mail addresses. Sending personal data to an AI service can breach the GDPR, so it is not shared. Please do not ask for personal data through AI; look it up in the WordPress admin instead."
 msgstr ""
 
-#: includes/class-fixer.php:40
+#: includes/class-fixer.php:63
+#: includes/class-fixer.php:119
 #: includes/class-migrator.php:130
 msgid "Another change or a scan is running. Try again in a moment."
 msgstr ""
 
-#: includes/class-fixer.php:66
+#: includes/class-fixer.php:78
+msgid "This issue needs a choice. Fix it on its own."
+msgstr ""
+
+#: includes/class-fixer.php:147
 msgid "This issue has no automatic fix."
 msgstr ""
 
-#: includes/class-fixer.php:71
+#: includes/class-fixer.php:152
 msgid "Choose the URL that should load."
 msgstr ""
 
-#: includes/class-fixer.php:75
+#: includes/class-fixer.php:157
+msgid "Choose the rule to keep."
+msgstr ""
+
+#: includes/class-fixer.php:162
+msgid "Choose what to do with the rule."
+msgstr ""
+
+#: includes/class-fixer.php:176
 msgid "This fix was already applied."
 msgstr ""
 
-#: includes/class-fixer.php:85
+#: includes/class-fixer.php:186
 msgid "The plugin that owns this rule is not active."
 msgstr ""
 
-#: includes/class-fixer.php:90
+#: includes/class-fixer.php:191
 msgid "The rule changed since the last scan. Run a new scan first."
 msgstr ""
 
-#: includes/class-fixer.php:105
+#: includes/class-fixer.php:206
 msgid "A rule this fix depends on changed since the last scan. Run a new scan first."
 msgstr ""
 
-#: includes/class-fixer.php:134
+#: includes/class-fixer.php:254
 msgid "The rule could not be updated. Nothing was changed."
 msgstr ""
 
-#: includes/class-fixer.php:142
+#: includes/class-fixer.php:262
 msgid "The rule could not be switched off."
 msgstr ""
 
+#: includes/class-fixer.php:345
+msgid "Enter the URL the rule should point to."
+msgstr ""
+
+#: includes/class-fixer.php:351
+msgid "Enter a path such as /contact/, or a full URL on this site."
+msgstr ""
+
+#: includes/class-fixer.php:356
+msgid "This URL is already on the redirect path, so it would loop or stay broken. Choose a page that loads."
+msgstr ""
+
 #: includes/class-flush-requests.php:109
-#: includes/class-rest-controller.php:780
+#: includes/class-rest-controller.php:878
 msgid "This request is no longer waiting for approval."
 msgstr ""
 
@@ -725,17 +750,17 @@ msgstr ""
 msgid "This is not a valid regular expression."
 msgstr ""
 
-#: includes/class-log-repository.php:669
+#: includes/class-log-repository.php:734
 msgctxt "who ran the scan: a scheduled scan"
 msgid "Scheduled"
 msgstr ""
 
-#: includes/class-log-repository.php:670
+#: includes/class-log-repository.php:735
 msgctxt "who ran the scan: an AI client through an ability"
 msgid "Ability"
 msgstr ""
 
-#: includes/class-log-repository.php:671
+#: includes/class-log-repository.php:736
 msgctxt "who ran the scan: the scan right after the plugin was activated"
 msgid "On activation"
 msgstr ""
@@ -765,29 +790,29 @@ msgid "There are no leftover rules for that plugin."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: includes/class-rest-controller.php:411
+#: includes/class-rest-controller.php:427
 #: includes/class-scanner.php:69
 #, php-format
 msgid "The %s tables are missing and could not be created."
 msgstr ""
 
-#: includes/class-rest-controller.php:618
+#: includes/class-rest-controller.php:716
 msgid "Only a network administrator can drop another plugin's tables."
 msgstr ""
 
-#: includes/class-rest-controller.php:670
+#: includes/class-rest-controller.php:768
 msgid "Issue not found."
 msgstr ""
 
-#: includes/class-rest-controller.php:677
+#: includes/class-rest-controller.php:775
 msgid "Nothing to check."
 msgstr ""
 
-#: includes/class-rest-controller.php:713
+#: includes/class-rest-controller.php:811
 msgid "Pick at least one day and one hour for scheduled scans."
 msgstr ""
 
-#: includes/class-rest-controller.php:798
+#: includes/class-rest-controller.php:896
 msgid "A scan is running. Try again in a moment."
 msgstr ""
 
@@ -835,331 +860,331 @@ msgstr ""
 msgid "Time or evaluation budget reached; results may be incomplete."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:71
+#: dist/onehop-redirect-checker.AKGT3pZT.js:71
 msgid "Something went wrong. Please try again."
 msgstr ""
 
 #. translators: 1: date and time in site time, 2: the same moment on the viewer's clock.
-#: dist/onehop-redirect-checker.BhJLft9L.js:304
+#: dist/onehop-redirect-checker.AKGT3pZT.js:304
 #, js-format
 msgid "%1$s (%2$s your time)"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:321
+#: dist/onehop-redirect-checker.AKGT3pZT.js:321
 msgctxt "relative time: it has not happened yet"
 msgid "never"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:328
+#: dist/onehop-redirect-checker.AKGT3pZT.js:328
 msgid "just now"
 msgstr ""
 
 #. translators: %d: milliseconds.
-#: dist/onehop-redirect-checker.BhJLft9L.js:332
+#: dist/onehop-redirect-checker.AKGT3pZT.js:332
 #, js-format
 msgid "%d ms"
 msgstr ""
 
 #. translators: %s: seconds.
-#: dist/onehop-redirect-checker.BhJLft9L.js:336
+#: dist/onehop-redirect-checker.AKGT3pZT.js:336
 #, js-format
 msgid "%s s"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:370
+#: dist/onehop-redirect-checker.AKGT3pZT.js:370
 msgctxt "issue type, one issue"
 msgid "Loop"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:371
+#: dist/onehop-redirect-checker.AKGT3pZT.js:371
 msgctxt "issue type, heading for several issues"
 msgid "Loops"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:372
+#: dist/onehop-redirect-checker.AKGT3pZT.js:372
 msgid "Redirects that never end"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:375
+#: dist/onehop-redirect-checker.AKGT3pZT.js:375
 msgctxt "issue type, one issue"
 msgid "Chain"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:376
+#: dist/onehop-redirect-checker.AKGT3pZT.js:376
 msgctxt "issue type, heading for several issues"
 msgid "Chains"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:377
+#: dist/onehop-redirect-checker.AKGT3pZT.js:377
 msgid "Two or more hops before the page loads"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:380
+#: dist/onehop-redirect-checker.AKGT3pZT.js:380
 msgctxt "issue type, one issue"
 msgid "Conflict"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:381
+#: dist/onehop-redirect-checker.AKGT3pZT.js:381
 msgctxt "issue type, heading for several issues"
 msgid "Conflicts"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:382
+#: dist/onehop-redirect-checker.AKGT3pZT.js:382
 msgid "One URL, several different targets"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:385
+#: dist/onehop-redirect-checker.AKGT3pZT.js:385
 msgctxt "issue type, one issue"
 msgid "Self-redirect"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:386
+#: dist/onehop-redirect-checker.AKGT3pZT.js:386
 msgctxt "issue type, heading for several issues"
 msgid "Self-redirects"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:387
+#: dist/onehop-redirect-checker.AKGT3pZT.js:387
 msgid "Source and target are the same URL"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:390
+#: dist/onehop-redirect-checker.AKGT3pZT.js:390
 msgctxt "issue type, one issue"
 msgid "Duplicate"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:391
+#: dist/onehop-redirect-checker.AKGT3pZT.js:391
 msgctxt "issue type, heading for several issues"
 msgid "Duplicates"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:392
+#: dist/onehop-redirect-checker.AKGT3pZT.js:392
 msgid "The same redirect defined twice"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:395
+#: dist/onehop-redirect-checker.AKGT3pZT.js:395
 msgctxt "issue type, one issue"
 msgid "Redundant"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:396
+#: dist/onehop-redirect-checker.AKGT3pZT.js:396
 msgctxt "issue type, heading for several issues"
 msgid "Redundant"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:397
+#: dist/onehop-redirect-checker.AKGT3pZT.js:397
 msgid "WordPress already handles it"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:400
+#: dist/onehop-redirect-checker.AKGT3pZT.js:400
 msgctxt "issue type, one issue"
 msgid "Hides content"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:401
+#: dist/onehop-redirect-checker.AKGT3pZT.js:401
 msgctxt "issue type, heading for several issues"
 msgid "Hides content"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:402
+#: dist/onehop-redirect-checker.AKGT3pZT.js:402
 msgid "Redirects away from a published page"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:405
+#: dist/onehop-redirect-checker.AKGT3pZT.js:405
 msgctxt "issue type, one issue"
 msgid "Broken target"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:406
+#: dist/onehop-redirect-checker.AKGT3pZT.js:406
 msgctxt "issue type, heading for several issues"
 msgid "Broken targets"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:407
+#: dist/onehop-redirect-checker.AKGT3pZT.js:407
 msgid "Ends on a page that probably 404s"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:423
+#: dist/onehop-redirect-checker.AKGT3pZT.js:423
 msgid "All issues"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:432
+#: dist/onehop-redirect-checker.AKGT3pZT.js:432
 msgctxt "issue severity"
 msgid "Critical"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:433
+#: dist/onehop-redirect-checker.AKGT3pZT.js:433
 msgctxt "issue severity"
 msgid "High"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:434
+#: dist/onehop-redirect-checker.AKGT3pZT.js:434
 msgctxt "issue severity"
 msgid "Medium"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:435
+#: dist/onehop-redirect-checker.AKGT3pZT.js:435
 msgctxt "issue severity"
 msgid "Low"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:474
+#: dist/onehop-redirect-checker.AKGT3pZT.js:474
 msgid "Someone"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:476
+#: dist/onehop-redirect-checker.AKGT3pZT.js:476
 msgid "A scheduled scan finished. The dashboard is up to date."
 msgstr ""
 
 #. translators: %s: name of an administrator.
-#: dist/onehop-redirect-checker.BhJLft9L.js:479
+#: dist/onehop-redirect-checker.AKGT3pZT.js:479
 #, js-format
 msgid "%s ran a scan. The dashboard is up to date."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:481
+#: dist/onehop-redirect-checker.AKGT3pZT.js:481
 msgid "A scan ran (WP-CLI or an AI client). The dashboard is up to date."
 msgstr ""
 
 #. translators: %s: name of an administrator.
-#: dist/onehop-redirect-checker.BhJLft9L.js:484
+#: dist/onehop-redirect-checker.AKGT3pZT.js:484
 #, js-format
 msgid "%s applied a fix."
 msgstr ""
 
 #. translators: %s: name of an administrator.
-#: dist/onehop-redirect-checker.BhJLft9L.js:489
+#: dist/onehop-redirect-checker.AKGT3pZT.js:489
 #, js-format
 msgid "%s migrated leftover rules."
 msgstr ""
 
 #. translators: %s: name of an administrator.
-#: dist/onehop-redirect-checker.BhJLft9L.js:494
+#: dist/onehop-redirect-checker.AKGT3pZT.js:494
 #, js-format
 msgid "%s deleted a leftover rule."
 msgstr ""
 
 #. translators: %s: name of an administrator.
-#: dist/onehop-redirect-checker.BhJLft9L.js:499
+#: dist/onehop-redirect-checker.AKGT3pZT.js:499
 #, js-format
 msgid "%s deleted leftover data."
 msgstr ""
 
 #. translators: %s: name of an administrator.
-#: dist/onehop-redirect-checker.BhJLft9L.js:504
+#: dist/onehop-redirect-checker.AKGT3pZT.js:504
 #, js-format
 msgid "%s changed the schedule or retention settings."
 msgstr ""
 
 #. translators: %s: name of an administrator.
-#: dist/onehop-redirect-checker.BhJLft9L.js:509
+#: dist/onehop-redirect-checker.AKGT3pZT.js:509
 #, js-format
 msgid "%s deleted logs."
 msgstr ""
 
 #. translators: %s: name of an administrator.
-#: dist/onehop-redirect-checker.BhJLft9L.js:514
+#: dist/onehop-redirect-checker.AKGT3pZT.js:514
 #, js-format
 msgid "An AI client used by %s asked to delete logs. It waits for approval on this dashboard."
 msgstr ""
 
 #. translators: %s: name of an administrator.
-#: dist/onehop-redirect-checker.BhJLft9L.js:519
+#: dist/onehop-redirect-checker.AKGT3pZT.js:519
 #, js-format
 msgid "%s declined the request to delete logs."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: dist/onehop-redirect-checker.BhJLft9L.js:524
+#: dist/onehop-redirect-checker.AKGT3pZT.js:524
 #, js-format
 msgid "%s was updated by someone else."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:576
+#: dist/onehop-redirect-checker.AKGT3pZT.js:576
 msgid "Run a scan"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:577
+#: dist/onehop-redirect-checker.AKGT3pZT.js:577
 msgid "Reads the redirect rules of all supported SEO and redirect plugins and follows every one to where it really ends. Scheduled scans do the same on their own."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:583
-#: dist/onehop-redirect-checker.BhJLft9L.js:3727
+#: dist/onehop-redirect-checker.AKGT3pZT.js:583
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4041
 msgid "Health score"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:584
+#: dist/onehop-redirect-checker.AKGT3pZT.js:584
 msgid "100 means every redirect goes straight to its destination. Loops cost the most, then chains and conflicts."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:590
-#: dist/onehop-redirect-checker.BhJLft9L.js:1642
+#: dist/onehop-redirect-checker.AKGT3pZT.js:590
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1654
 msgid "Leftover redirects"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:591
+#: dist/onehop-redirect-checker.AKGT3pZT.js:591
 msgid "Rules of plugins that are no longer active. Review them, copy them into an active plugin, or delete them. A pattern is copied as exact rules when the other plugin only holds exact ones."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:596
+#: dist/onehop-redirect-checker.AKGT3pZT.js:596
 msgid "Issues per type"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:597
+#: dist/onehop-redirect-checker.AKGT3pZT.js:597
 msgid "Loops, chains, conflicts, redirects you don’t need, and broken targets, with their trend. Select one to filter the list."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:602
-#: dist/onehop-redirect-checker.BhJLft9L.js:2629
+#: dist/onehop-redirect-checker.AKGT3pZT.js:602
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2924
 msgid "Search"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:603
+#: dist/onehop-redirect-checker.AKGT3pZT.js:603
 msgid "Search the URLs of every hop. Switch on .* to search with a regular expression, such as ^/blog/."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:608
+#: dist/onehop-redirect-checker.AKGT3pZT.js:608
 msgid "Verify and fix"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:609
-msgid "Verify live requests the URL on this site to confirm what visitors get. Fix and Switch off rule appear when the fix is clear-cut, and change the rules in the plugin they belong to."
+#: dist/onehop-redirect-checker.AKGT3pZT.js:609
+msgid "Verify live requests the URL on this site to confirm what visitors get. Fix and Switch off rule change the rules in the plugin they belong to; where there is more than one way, Fix asks which."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:614
+#: dist/onehop-redirect-checker.AKGT3pZT.js:614
 msgid "Schedule and retention"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:615
+#: dist/onehop-redirect-checker.AKGT3pZT.js:615
 msgid "Scan daily, weekly or monthly at the hours you choose, and decide how much scan history to keep."
 msgstr ""
 
 #. translators: 1: step number, 2: number of steps.
-#: dist/onehop-redirect-checker.BhJLft9L.js:735
+#: dist/onehop-redirect-checker.AKGT3pZT.js:735
 #, js-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:744
+#: dist/onehop-redirect-checker.AKGT3pZT.js:744
 msgid "Skip walkthrough"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:750
+#: dist/onehop-redirect-checker.AKGT3pZT.js:750
 msgid "Back"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:757
+#: dist/onehop-redirect-checker.AKGT3pZT.js:757
 msgid "Done"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:757
-#: dist/onehop-redirect-checker.BhJLft9L.js:2696
-#: dist/onehop-redirect-checker.BhJLft9L.js:2913
-#: dist/onehop-redirect-checker.BhJLft9L.js:3967
+#: dist/onehop-redirect-checker.AKGT3pZT.js:757
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2991
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3208
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4281
 msgid "Next"
 msgstr ""
 
 #. translators: %d: number of scans.
-#: dist/onehop-redirect-checker.BhJLft9L.js:778
+#: dist/onehop-redirect-checker.AKGT3pZT.js:778
 #, js-format
 msgid "%d scan and its issues"
 msgid_plural "%d scans and their issues"
@@ -1167,7 +1192,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of change log entries.
-#: dist/onehop-redirect-checker.BhJLft9L.js:783
+#: dist/onehop-redirect-checker.AKGT3pZT.js:783
 #, js-format
 msgid "%d entry of the change log"
 msgid_plural "%d entries of the change log"
@@ -1175,8 +1200,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of scans.
-#: dist/onehop-redirect-checker.BhJLft9L.js:794
-#: dist/onehop-redirect-checker.BhJLft9L.js:3055
+#: dist/onehop-redirect-checker.AKGT3pZT.js:794
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3350
 #, js-format
 msgid "Deleted %d scan and its issues."
 msgid_plural "Deleted %d scans and their issues."
@@ -1184,150 +1209,150 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of change log entries.
-#: dist/onehop-redirect-checker.BhJLft9L.js:798
+#: dist/onehop-redirect-checker.AKGT3pZT.js:798
 #, js-format
 msgid "Deleted %d entry of the change log."
 msgid_plural "Deleted %d entries of the change log."
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:803
+#: dist/onehop-redirect-checker.AKGT3pZT.js:803
 msgid "Request declined. Nothing was deleted."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:821
+#: dist/onehop-redirect-checker.AKGT3pZT.js:821
 msgid "An AI client asks to delete logs"
 msgstr ""
 
 #. translators: 1: date and time, 2: administrator's name, 3: plugin name.
-#: dist/onehop-redirect-checker.BhJLft9L.js:825
+#: dist/onehop-redirect-checker.AKGT3pZT.js:825
 #, js-format
 msgid "On %1$s, an AI client used by %2$s asked through the %3$s abilities to permanently delete:"
 msgstr ""
 
 #. translators: 1: date and time, 2: plugin name.
-#: dist/onehop-redirect-checker.BhJLft9L.js:831
+#: dist/onehop-redirect-checker.AKGT3pZT.js:831
 #, js-format
 msgid "On %1$s, an AI client asked through the %2$s abilities to permanently delete:"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:839
+#: dist/onehop-redirect-checker.AKGT3pZT.js:839
 msgid "Nothing is deleted unless you approve it here."
 msgstr ""
 
 #. translators: %s: date and time.
-#: dist/onehop-redirect-checker.BhJLft9L.js:844
+#: dist/onehop-redirect-checker.AKGT3pZT.js:844
 #, js-format
 msgid "If you did not ask for this, decline it. The request expires at %s."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:861
+#: dist/onehop-redirect-checker.AKGT3pZT.js:861
 msgid "Decline"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:870
+#: dist/onehop-redirect-checker.AKGT3pZT.js:870
 msgid "Delete logs"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1058
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1070
 msgid "No loops"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1059
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1071
 msgid "No chains"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1060
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1072
 msgid "No conflicts"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1061
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1073
 msgid "No self-redirects"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1062
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1074
 msgid "No duplicates"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1063
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1075
 msgid "No redundant rules"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1064
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1076
 msgid "No hidden content"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1065
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1077
 msgid "No broken targets"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1082
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1094
 msgid "No issues found so far"
 msgstr ""
 
 #. translators: %d: number of redirect rules.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1084
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1096
 #, js-format
 msgid "All clear: no issues in %d redirect rule"
 msgid_plural "All clear: no issues in %d redirect rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1087
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1099
 msgid "Every redirect goes straight to its destination. These are the checks it passed:"
 msgstr ""
 
 #. translators: %s: name of an administrator.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1103
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1115
 #, js-format
 msgid "%s is also here"
 msgstr ""
 
 #. translators: 1: names, 2: number of others.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1107
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1119
 #, js-format
 msgid "%1$s are also here"
 msgid_plural "%1$s are also here"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1146
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1158
 msgid "Follows every redirect rule of your SEO and redirect plugins to where it really ends."
 msgstr ""
 
 #. translators: 1: relative time, 2: number of rules, 3: duration.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1153
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1165
 #, js-format
 msgid "Last scan %1$s · %2$d rule · %3$s"
 msgid_plural "Last scan %1$s · %2$d rules · %3$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1157
-#: dist/onehop-redirect-checker.BhJLft9L.js:1186
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1169
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1198
 msgid "No scan yet"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1180
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1192
 msgid "Scanning…"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1180
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1192
 msgid "Run scan"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1214
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1226
 msgid "no score"
 msgstr ""
 
 #. translators: %s: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1226
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1238
 #, js-format
 msgid "Will be copied to %s"
 msgstr ""
 
 #. translators: 1: number of rules, 2: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1231
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1243
 #, js-format
 msgid "Becomes %1$d exact rule in %2$s"
 msgid_plural "Becomes %1$d exact rules in %2$s"
@@ -1335,58 +1360,59 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1237
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1249
 #, js-format
 msgid "Already in %s"
 msgstr ""
 
 #. translators: %s: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1242
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1254
 #, js-format
 msgid "%s can’t hold this rule"
 msgstr ""
 
 #. translators: %s: source URL.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1267
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1279
 #, js-format
 msgid "Deleted the rule for %s."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1297
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1309
 msgid "Hide the exact rules"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1297
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1309
 msgid "Show the exact rules"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1310
-#: dist/onehop-redirect-checker.BhJLft9L.js:1332
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1322
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1344
 msgid "Delete"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1320
-#: dist/onehop-redirect-checker.BhJLft9L.js:1571
-#: dist/onehop-redirect-checker.BhJLft9L.js:2210
-#: dist/onehop-redirect-checker.BhJLft9L.js:2491
-#: dist/onehop-redirect-checker.BhJLft9L.js:3333
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1332
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1583
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2234
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2470
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2766
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3628
 msgid "Cancel"
 msgstr ""
 
 #. translators: %s: source URL.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1328
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1340
 #, js-format
 msgid "Delete the rule for %s"
 msgstr ""
 
 #. translators: %s: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1348
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1360
 #, js-format
 msgid "%s only holds exact rules, so this pattern is copied for the URLs this site is known to have: published content, URLs from the 404 log, and the sources and targets of other rules."
 msgstr ""
 
 #. translators: 1: number of rules, 2: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1402
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1414
 #, js-format
 msgid "%1$d rule copied to %2$s. Run a scan to include it."
 msgid_plural "%1$d rules copied to %2$s. Run a scan to include them."
@@ -1394,7 +1420,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of rules, 2: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1421
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1433
 #, js-format
 msgid "Deleted %1$d stored rule of %2$s."
 msgid_plural "Deleted %1$d stored rules of %2$s."
@@ -1402,21 +1428,21 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1439
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1451
 #, js-format
 msgid "Leftover rules of %s"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1448
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1460
 msgid "This plugin is not active, so these rules redirect nothing. Copy them into an active redirect plugin, or delete them."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1455
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1467
 msgid "Migrate to"
 msgstr ""
 
 #. translators: %d: number of rules.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1468
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1480
 #, js-format
 msgid "%d will be copied"
 msgid_plural "%d will be copied"
@@ -1424,7 +1450,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of rules.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1473
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1485
 #, js-format
 msgid "%d already there"
 msgid_plural "%d already there"
@@ -1432,47 +1458,47 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of rules.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1478
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1490
 #, js-format
 msgid "%d not supported"
 msgid_plural "%d not supported"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1491
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1503
 msgid "Not every pattern could be checked against all known URLs in time; some exact rules may be missing from this list."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1497
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1509
 msgid "Stored rules"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1504
-#: dist/onehop-redirect-checker.BhJLft9L.js:2161
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1516
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2418
 msgctxt "table column: source URL of a redirect rule"
 msgid "From"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1508
-#: dist/onehop-redirect-checker.BhJLft9L.js:2165
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1520
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2422
 msgctxt "table column: target URL of a redirect rule"
 msgid "To"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1513
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1525
 msgid "Code"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1517
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1529
 msgid "Migration"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1523
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1535
 msgid "Actions"
 msgstr ""
 
 #. translators: 1: number of rules, 2: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1548
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1560
 #, js-format
 msgid "Permanently delete %1$d stored rule of %2$s? This cannot be undone."
 msgid_plural "Permanently delete %1$d stored rules of %2$s? This cannot be undone."
@@ -1480,192 +1506,311 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1556
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1568
 #, js-format
 msgid "Also drop the redirect tables of %s"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1559
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1571
 msgid "Only when you don’t plan to activate it again; it would have to set up its tables anew."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1581
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1593
 msgid "Delete rules and tables"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1581
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1593
 msgid "Delete rules"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1592
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1604
 msgid "Delete all data"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1600
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1612
 msgid "Delete data"
 msgstr ""
 
 #. translators: %d: number of rules.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1610
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1622
 #, js-format
 msgid "Migrate %d rule"
 msgid_plural "Migrate %d rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1645
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1657
 msgid "These plugins are not active, so their rules redirect nothing."
 msgstr ""
 
 #. translators: %d: number of rules.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1659
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1671
 #, js-format
 msgid "Not active · %d stored rule"
 msgid_plural "Not active · %d stored rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1670
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1682
 msgid "Review rules"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1683
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1695
 msgid "Show fewer"
 msgstr ""
 
 #. translators: %d: number of plugins with leftover rules.
-#: dist/onehop-redirect-checker.BhJLft9L.js:1685
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1697
 #, js-format
 msgid "Show all %d"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1886
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1898
 msgid "Health score per scan"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1889
-#: dist/onehop-redirect-checker.BhJLft9L.js:2050
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1901
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2062
 msgctxt "noun, table column: the date of a scan"
 msgid "Scan"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:1892
-#: dist/onehop-redirect-checker.BhJLft9L.js:2840
-#: dist/onehop-redirect-checker.BhJLft9L.js:3873
+#: dist/onehop-redirect-checker.AKGT3pZT.js:1904
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3135
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4187
 msgid "Score"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2047
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2059
 msgid "Issues per scan by severity"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2128
+#. translators: 1: number of rules, 2: final URL.
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2106
+#, js-format
+msgid "%1$d rule points straight to %2$s"
+msgid_plural "%1$d rules point straight to %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of rules.
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2111
+#, js-format
+msgid "%d rule switched off"
+msgid_plural "%d rules switched off"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: issues fixed, 2: issues that failed.
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2142
+#, js-format
+msgid "Fixed: %1$d. Not fixed: %2$d."
+msgstr ""
+
+#. translators: %d: number of issues.
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2163
+#, js-format
+msgid "Fix %d issue in one go"
+msgid_plural "Fix %d issues in one go"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2167
+msgid "Fix in one go"
+msgstr ""
+
+#. translators: %d: number of issues.
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2176
+#, js-format
+msgid "%d issue fixed."
+msgid_plural "%d issues fixed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2180
+msgid "These were not changed. Run a new scan and try again, or fix them one by one:"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2196
+msgid "Close"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2203
+msgid "These fixes need no choice: chains point straight to their end; duplicate, redundant and self-redirecting rules and invalid regular expressions are switched off. Each rule is checked against its plugin first. Issues that need a choice are fixed one by one."
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2242
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2478
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2758
+msgid "Applying…"
+msgstr ""
+
+#. translators: %d: number of issues.
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2244
+#, js-format
+msgid "Fix %d issue"
+msgid_plural "Fix %d issues"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2306
+msgid "Removed (kept in the change log)"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2306
+msgid "Switched off"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2308
 msgid "Break the redirect loop"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2128
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2309
+msgid "Keep one rule"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2310
+msgid "Fix the rule"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2311
 msgid "Shorten the redirect chain"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2135
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2315
 msgid "A loop has no end, so choose the URL that should load as a page. Its redirect is switched off, and every other URL in the loop redirects straight to it."
 msgstr ""
 
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2316
+msgid "These rules send the same URL to different targets. Choose the rule to keep; the others are switched off."
+msgstr ""
+
+#. translators: %s: source URL of the rule.
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2319
+#, js-format
+msgid "Point the rule for %s to a page that loads, or switch it off."
+msgstr ""
+
 #. translators: %s: final URL.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2137
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2324
 #, js-format
 msgid "Point every URL in this chain straight to %s, so each one takes a single hop."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2143
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2361
 msgid "URL that should load"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2175
-msgid "Removed (kept in the change log)"
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2371
+msgid "Rule to keep"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2175
-msgid "Switched off"
+#. translators: 1: target URL of a redirect rule, 2: plugin.
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2376
+#, js-format
+msgid "%1$s (%2$s)"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2181
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2386
+msgid "What to do"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2389
+msgid "Point it to another URL"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2392
+msgid "Remove the rule"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2392
+msgid "Switch the rule off"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2403
+msgid "New target"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2404
+msgid "A path such as /contact/, or a full URL on this site. Use “Verify live” afterwards to check it loads."
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2438
 msgid "(stays)"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2194
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2445
+msgid "(enter a URL)"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2454
 msgid "Afterwards, use “Verify live” to check that the chosen URL shows a page."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2218
-#: dist/onehop-redirect-checker.BhJLft9L.js:2483
-msgid "Applying…"
-msgstr ""
-
 #. translators: %d: number of rules.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2220
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2480
 #, js-format
 msgid "Change %d rule"
 msgid_plural "Change %d rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2237
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2497
 msgid "Redirect path"
 msgstr ""
 
 #. translators: 1: HTTP status code, e.g. 301, 2: target URL.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2262
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2522
 #, js-format
 msgctxt "link label on a status code"
 msgid "%1$s – edit the rule to %2$s"
 msgstr ""
 
 #. translators: 1: plugin name, 2: target URL.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2273
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2533
 #, js-format
 msgctxt "link label on a plugin name"
 msgid "%1$s – edit the rule to %2$s"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2287
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2547
 msgid "back to start"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2296
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2556
 msgid "Loads after one redirect"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2297
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2557
 msgid "Confirmed chain"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2298
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2558
 msgid "Confirmed loop"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2299
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2559
 msgid "Ends in an error page"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2300
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2560
 msgid "Leaves this site (not followed)"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2301
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2561
 msgid "Request failed"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2308
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2568
 msgid "Live check"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2320
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2580
 msgid "external, not requested"
 msgstr ""
 
 #. translators: %d: number of rules.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2346
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2606
 #, js-format
 msgid "Switch off %d duplicate rule?"
 msgid_plural "Switch off %d duplicate rules?"
@@ -1673,46 +1818,46 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: source URL, 2: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2351
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2611
 #, js-format
 msgid "Remove the rule for %1$s from %2$s? It has no off switch; the old rule is kept in the change log."
 msgstr ""
 
 #. translators: 1: source URL, 2: plugin.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2356
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2616
 #, js-format
 msgid "Switch off the rule for %1$s in %2$s? You can switch it back on there."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2361
-msgctxt "button: fix a redirect chain or loop"
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2631
+msgctxt "button: fix a redirect issue"
 msgid "Fix"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2361
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2631
 msgid "Switch off rule"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2396
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2667
 msgid "Live check finished."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2408
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2683
 msgid "Fix applied. The numbers are updated."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2435
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2710
 msgctxt "issue status chip"
 msgid "New"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2439
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2714
 msgctxt "issue status chip"
 msgid "Fixed"
 msgstr ""
 
 #. translators: %d: number of hops.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2445
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2720
 #, js-format
 msgid "%d hop"
 msgid_plural "%d hops"
@@ -1720,333 +1865,345 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: who, 2: relative time.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2465
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2740
 #, js-format
 msgid "Fixed by %1$s %2$s."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2472
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2747
 msgid "Confirm fix"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2483
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2758
 msgid "Apply"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2506
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2781
 msgid "Checking…"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2506
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2781
 msgid "Verify live"
 msgstr ""
 
+#. translators: %s: plugin name.
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2799
+#, js-format
+msgid "Edit in %s"
+msgstr ""
+
 #. translators: %d: number of issues.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2585
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2873
 #, js-format
 msgid "%d issue found"
 msgid_plural "%d issues found"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2610
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2905
 msgid "Filter by issue type"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2628
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2923
 msgid "Search URLs with a regular expression"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2628
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2923
 msgid "Search URLs"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2638
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2933
 msgid "Use regular expression"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2649
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2944
 msgid "All plugins"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2667
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2962
 msgid "Nothing matches these filters"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2667
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2962
 msgid "No issues found"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2668
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2963
 msgid "Try another type, plugin or search term."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2668
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2963
 msgid "Every redirect goes straight to its destination."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2673
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2968
 msgid "Issue pages"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2681
-#: dist/onehop-redirect-checker.BhJLft9L.js:2900
-#: dist/onehop-redirect-checker.BhJLft9L.js:3954
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2976
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3195
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4268
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: current page, 2: number of pages, 3: number of issues.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2685
+#: dist/onehop-redirect-checker.AKGT3pZT.js:2980
 #, js-format
 msgid "Page %1$d of %2$d · %3$d issue"
 msgid_plural "Page %1$d of %2$d · %3$d issues"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2706
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3001
 msgctxt "scan status"
 msgid "Running"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2707
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3002
 msgctxt "scan status"
 msgid "Complete"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2708
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3003
 msgctxt "scan status"
 msgid "Partial"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2709
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3004
 msgctxt "scan status"
 msgid "Failed"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2774
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3069
 msgid "Scan history"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2788
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3083
 msgid "Pick a date"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2803
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3098
 msgid "Days with a scan are marked."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2811
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3106
 msgid "Show all dates"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2833
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3128
 msgid "Scanned"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2836
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3131
 msgctxt "scan history column: who started the scan"
 msgid "By"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2838
-#: dist/onehop-redirect-checker.BhJLft9L.js:3878
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3133
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4192
 msgid "Rules"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2841
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3136
 msgctxt "scan history column: how long the scan took"
 msgid "Took"
 msgstr ""
 
 #. translators: %s: date.
-#: dist/onehop-redirect-checker.BhJLft9L.js:2850
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3145
 #, js-format
 msgid "No scans on %s."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2852
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3147
 msgid "No scans yet."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2892
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3187
 msgid "Scan history pages"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2944
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3239
 msgid "Daily"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2948
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3243
 msgid "Weekly"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2952
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3247
 msgid "Monthly"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2996
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3291
 msgid "Off. Scans only run when you start them."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:2997
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3292
 msgid "Pick at least one day and one hour."
 msgstr ""
 
 #. translators: 1: times, e.g. "03:00, 15:00", 2: timezone.
-#: dist/onehop-redirect-checker.BhJLft9L.js:3001
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3296
 #, js-format
 msgid "Runs every day at %1$s, site time (%2$s)."
 msgstr ""
 
 #. translators: 1: times, e.g. "03:00, 15:00", 2: timezone.
-#: dist/onehop-redirect-checker.BhJLft9L.js:3007
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3302
 #, js-format
 msgid "Runs on the last day of every month at %1$s, site time (%2$s)."
 msgstr ""
 
 #. translators: 1: day of the month (1–28), 2: times, e.g. "03:00, 15:00", 3: timezone.
-#: dist/onehop-redirect-checker.BhJLft9L.js:3012
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3307
 #, js-format
 msgid "Runs on day %1$d of every month at %2$s, site time (%3$s)."
 msgstr ""
 
 #. translators: 1: list of short weekday names, e.g. "Mon, Wed", 2: times, e.g. "03:00, 15:00", 3: timezone.
-#: dist/onehop-redirect-checker.BhJLft9L.js:3020
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3315
 #, js-format
 msgid "Runs on %1$s at %2$s, site time (%3$s)."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3043
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3338
 msgid "Settings saved."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3072
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3367
 msgid "Schedule & retention"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3081
-#: dist/onehop-redirect-checker.BhJLft9L.js:3091
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3376
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3386
 msgid "Scheduled scans"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3133
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3428
 msgid "Day of the month"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3139
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3434
 msgid "Last day of the month"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3151
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3446
 msgid "Days"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3172
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3467
 msgid "Hours"
 msgstr ""
 
 #. translators: %s: date and time.
-#: dist/onehop-redirect-checker.BhJLft9L.js:3200
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3495
 #, js-format
 msgid "Next scan: %s"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3211
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3506
 msgid "History"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3216
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3511
 msgctxt "label for the history retention options"
 msgid "Keep"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3226
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3521
 msgid "Scans of the last days"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3231
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3526
 msgid "The newest scans"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3238
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3533
 msgid "Keep scans for"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3242
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3537
 msgid "7 to 365 days."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3245
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3540
 msgctxt "unit after a number field (7–365)"
 msgid "days"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3250
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3545
 msgid "Keep the newest"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3254
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3549
 msgid "5 to 1,000 scans."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3257
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3552
 msgctxt "unit after a number field (5–1,000)"
 msgid "scans"
 msgstr ""
 
 #. translators: %s: date and time.
-#: dist/onehop-redirect-checker.BhJLft9L.js:3266
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3561
 #, js-format
 msgid "Next cleanup: %s."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3278
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3573
 msgctxt "settings heading"
 msgid "Walkthrough"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3282
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3577
 msgid "Adds a Start walkthrough link to the plugin on the Plugins screen, and at the foot of this screen. It never starts by itself."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3288
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3583
 msgid "Offer the walkthrough of this screen"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3301
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3596
 msgid "Someone else saved these settings while you were editing. Saving now replaces their changes with yours."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3315
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3610
 msgid "Delete all scan history? This cannot be undone."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3325
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3620
 msgid "Deleting…"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3325
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3620
 msgid "Delete all"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3343
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3638
 msgid "Delete history"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3352
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3647
 msgid "Saving…"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3352
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3647
 msgid "Save settings"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3372
+#. translators: %s: list of plugin names.
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3664
+#, js-format
+msgid "Also supported, and scanned once active: %s. Rules a deactivated plugin left behind are listed under Leftover redirects."
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3675
 msgid "Rules by plugin"
 msgstr ""
 
 #. translators: %s: number of rules.
-#: dist/onehop-redirect-checker.BhJLft9L.js:3377
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3680
 #, js-format
 msgid "%s rule"
 msgid_plural "%s rules"
@@ -2054,81 +2211,88 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of issues.
-#: dist/onehop-redirect-checker.BhJLft9L.js:3413
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3714
 #, js-format
 msgid "%d issue"
 msgid_plural "%d issues"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3415
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3716
 msgid "No issues"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3415
-#: dist/onehop-redirect-checker.BhJLft9L.js:3939
-msgid "Not active"
-msgstr ""
+#. translators: %d: number of plugins.
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3729
+#, js-format
+msgid "%d more supported plugin is not active"
+msgid_plural "%d more supported plugins are not active"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: 1: number of rules, 2: number of issues, 3: duration.
-#: dist/onehop-redirect-checker.BhJLft9L.js:3628
+#: dist/onehop-redirect-checker.AKGT3pZT.js:3942
 #, js-format
 msgid "Scanned %1$d rules and found %2$d issue in %3$s."
 msgid_plural "Scanned %1$d rules and found %2$d issues in %3$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3709
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4023
 msgid "Nothing scanned yet"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3710
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4024
 msgid "Use “Run scan” (top right) to check every redirect rule on this site."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3730
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4044
 msgid "below 50 critical · 80 and up healthy"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3740
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4054
 msgid "Issues by severity"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3757
-#: dist/onehop-redirect-checker.BhJLft9L.js:3763
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4071
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4077
 msgid "Issues by type"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3794
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4108
 msgid "Show the walkthrough"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3830
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4144
 msgid "Latest scan per site. Scans run per site, from each site’s Tools menu."
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3841
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4155
 msgid "Sites"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3848
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4162
 msgid "Search sites"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3868
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4182
 msgid "Site"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3893
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4207
 msgctxt "table column: number of other issue types"
 msgid "Other"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3939
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4253
+msgid "Not active"
+msgstr ""
+
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4253
 msgctxt "last scan: no scan has run yet"
 msgid "Never"
 msgstr ""
 
-#: dist/onehop-redirect-checker.BhJLft9L.js:3946
+#: dist/onehop-redirect-checker.AKGT3pZT.js:4260
 msgid "Site pages"
 msgstr ""

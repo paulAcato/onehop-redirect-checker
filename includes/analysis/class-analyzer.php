@@ -58,6 +58,13 @@ final class Analyzer {
 	private int $lookups = 0;
 
 	/**
+	 * Rule of the last hop of the most recent walk() that ended (the one pointing at its end).
+	 *
+	 * @var Rule|null
+	 */
+	private ?Rule $last_rule = null;
+
+	/**
 	 * Whether the lookup budget was hit.
 	 *
 	 * @var bool
@@ -87,7 +94,32 @@ final class Analyzer {
 	 * @return bool
 	 */
 	private function changeable( Rule $rule ): bool {
-		return $rule->is_exact() && ( null === $this->writable || in_array( $rule->source, $this->writable, true ) );
+		return $rule->is_exact() && $this->writable( $rule );
+	}
+
+	/**
+	 * Whether the rule's plugin can be written (pattern rules included).
+	 *
+	 * @param Rule $rule Rule.
+	 *
+	 * @return bool
+	 */
+	private function writable( Rule $rule ): bool {
+		return null === $this->writable || in_array( $rule->source, $this->writable, true );
+	}
+
+	/**
+	 * Fix where the person decides (Fixer: `mode` and `to`): point the rule to a URL on this site
+	 * they enter, or switch it off. For issues without one clear outcome (a broken target, a chain
+	 * into a loop, a chain or loop the automatic fix can't handle). Exact rules only: a pattern
+	 * rule's target depends on the URL it matches, so it is edited in its own plugin.
+	 *
+	 * @param Rule $rule Rule to change.
+	 *
+	 * @return array
+	 */
+	private function choose_fix( Rule $rule ): array {
+		return $this->changeable( $rule ) ? self::fix( 'choose', [ $rule ] ) : [];
 	}
 
 	/**
@@ -112,7 +144,7 @@ final class Analyzer {
 			$final = $this->walk( $rule );
 			// Only exact rules end on a real URL; a pattern rule's end is derived from a sample.
 			if ( null !== $final && $rule->is_exact() && ! Url_Normalizer::is_external_key( $final ) ) {
-				$terminals[ $final ][] = $rule;
+				$terminals[ $final ][] = [ $rule, $this->last_rule ?? $rule ];
 			}
 		}
 
@@ -128,7 +160,9 @@ final class Analyzer {
 				$rule->from,
 				$rule->to,
 				[ self::hop( $rule, $rule->from, $rule->to ) ],
-				__( 'This regular expression is invalid, so the rule never fires. Fix or remove it.', 'onehop-redirect-checker' )
+				__( 'This regular expression is invalid, so the rule never fires. Fix or remove it.', 'onehop-redirect-checker' ),
+				// It never fires, so switching it off changes nothing for visitors.
+				$this->writable( $rule ) ? self::fix( 'disable', [ $rule ] ) : []
 			);
 		}
 
@@ -184,9 +218,28 @@ final class Analyzer {
 					__( 'These rules send this URL to different targets (rules: %1$d, targets: %2$d); which one wins depends on plugin load order. Keep one rule.', 'onehop-redirect-checker' ),
 					count( $rules ),
 					count( $targets )
-				)
+				),
+				$this->conflict_fix( $rules )
 			);
 		}
+	}
+
+	/**
+	 * Fix for a conflict: the person picks the rule to keep (Fixer: `keep`), the others are switched
+	 * off. A rule that can't be changed can only be the one that stays, so with two of those there
+	 * is no fix.
+	 *
+	 * @param Rule[] $rules Exact rules for the same URL, in precedence order.
+	 *
+	 * @return array
+	 */
+	private function conflict_fix( array $rules ): array {
+		$fixed = array_keys( array_filter( $rules, fn( Rule $rule ) => ! $this->changeable( $rule ) ) );
+		if ( count( $fixed ) > 1 ) {
+			return [];
+		}
+
+		return self::fix( 'keep', $rules ) + [ 'candidates' => $fixed ? $fixed : array_keys( $rules ) ];
 	}
 
 	/**
@@ -228,6 +281,8 @@ final class Analyzer {
 			);
 			return null;
 		}
+
+		$this->last_rule = null;
 
 		$path     = [ $start ];
 		$hops     = [ self::hop( $rule, $start, $first_target ) ];
@@ -271,9 +326,11 @@ final class Analyzer {
 					$this->display( $current ),
 					count( $hops )
 				),
-				$this->chain_fix( array_merge( [ $rule ], $later ), $last_raw, count( $hops ) )
+				$this->chain_fix( array_merge( [ $rule ], $later ), $last_raw, count( $hops ) ) ?: $this->choose_fix( $rule )
 			);
 		}
+
+		$this->last_rule = $last;
 
 		return $current;
 	}
@@ -338,6 +395,24 @@ final class Analyzer {
 	}
 
 	/**
+	 * When the loop can't be broken automatically: let the person point one rule out of it (or
+	 * switch it off), the first in hop order that may be changed.
+	 *
+	 * @param Rule[] $rules Rules in the cycle, in hop order.
+	 *
+	 * @return array
+	 */
+	private function loop_fallback( array $rules ): array {
+		foreach ( $rules as $rule ) {
+			if ( $this->changeable( $rule ) ) {
+				return $this->choose_fix( $rule );
+			}
+		}
+
+		return [];
+	}
+
+	/**
 	 * Record a loop once per cycle (whichever rule found it), plus a chain for a rule that leads
 	 * into a loop it isn't part of.
 	 *
@@ -372,7 +447,7 @@ final class Analyzer {
 					implode( ', ', $plugins )
 				)
 				: __( 'Endless loop. Visitors get "too many redirects". Break the loop by changing or removing one of these rules.', 'onehop-redirect-checker' ),
-			$this->loop_fix( $rules )
+			$this->loop_fix( $rules ) ?: $this->loop_fallback( $rules )
 		);
 
 		if ( $leads_in ) {
@@ -385,9 +460,10 @@ final class Analyzer {
 				$all_hops,
 				sprintf(
 					/* translators: %s: source URL. */
-					__( '%s ends up in a redirect loop. Point it to a page that loads.', 'onehop-redirect-checker' ),
+					__( '%s ends up in a redirect loop. Point it to a page that loads, or fix the loop first.', 'onehop-redirect-checker' ),
 					$rule->from
-				)
+				),
+				$this->choose_fix( $rule )
 			);
 		}
 	}
@@ -483,7 +559,7 @@ final class Analyzer {
 	/**
 	 * Internal final targets that don't resolve to content.
 	 *
-	 * @param array<string, Rule[]> $terminals Final key ⇒ rules ending there.
+	 * @param array<string, array{0: Rule, 1: Rule}[]> $terminals Final key ⇒ [ starting rule, last rule ] per walk ending there.
 	 *
 	 * @return void
 	 */
@@ -497,7 +573,7 @@ final class Analyzer {
 				continue;
 			}
 
-			foreach ( $rules as $rule ) {
+			foreach ( $rules as [ $rule, $last ] ) {
 				$this->add(
 					self::TYPE_BROKEN,
 					'medium',
@@ -505,7 +581,9 @@ final class Analyzer {
 					$rule->from,
 					$this->display( $key ),
 					[ self::hop( $rule, $this->normalizer->key( $rule->is_exact() ? $rule->from : $key ), $key ) ],
-					__( 'The final target doesn\'t match a post, page or term, so it probably shows a 404. Run a live check to confirm.', 'onehop-redirect-checker' )
+					__( 'The final target doesn\'t match a post, page or term, so it probably shows a 404. Run a live check to confirm.', 'onehop-redirect-checker' ),
+					// The rule that points at the missing page is the last hop, not always the first.
+					$this->choose_fix( $last )
 				);
 			}
 		}
@@ -572,7 +650,7 @@ final class Analyzer {
 	 * @param string  $target     Final target shown.
 	 * @param array[] $hops       Hops.
 	 * @param string  $suggestion What to do.
-	 * @param array   $fix        Automatic fix: { action: retarget|disable|break, rules: [ {source,id,from,to} ], to?: string }, or [].
+	 * @param array   $fix        Automatic fix: { action: retarget|disable|break|keep|choose, rules: [ {source,id,from,to} ], to?: string }, or [].
 	 *
 	 * @return void
 	 */
@@ -598,7 +676,7 @@ final class Analyzer {
 	/**
 	 * Fix payload referencing rules by source, ID and their current from/to (checked before applying).
 	 *
-	 * @param string $action retarget|disable|break.
+	 * @param string $action retarget|disable|break|keep|choose.
 	 * @param Rule[] $rules  Rules to change.
 	 * @param string $to     New target (retarget).
 	 * @param Rule[] $requires Rules the fix relies on without changing them (re-checked before applying).

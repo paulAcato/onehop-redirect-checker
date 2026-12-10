@@ -1,4 +1,6 @@
+import { Button } from '@wordpress/components';
 import { __, _n, sprintf } from '@wordpress/i18n';
+import { info } from '@wordpress/icons';
 import type { Summary } from '../api/types';
 import { compact } from '../lib/format';
 import { pluginColor } from '../lib/meta';
@@ -8,6 +10,15 @@ export const SourcesPanel = ({ summary }: { summary: Summary }) => {
 	const sources = summary.sources;
 	const scanned = summary.latest?.totals.sources ?? {};
 	const total = sources.reduce((sum, source) => sum + source.rules, 0);
+	// Only active plugins are listed; the other supported ones are named in one line's tooltip.
+	const active = sources.filter((source) => source.available);
+	const inactive = sources.filter((source) => !source.available);
+	const names = new Intl.ListFormat(document.documentElement.lang || undefined, { type: 'conjunction' }).format(inactive.map((source) => source.label));
+	const about = sprintf(
+		/* translators: %s: list of plugin names. */
+		__('Also supported, and scanned once active: %s. Rules a deactivated plugin left behind are listed under Leftover redirects.', 'onehop-redirect-checker'),
+		names
+	);
 
 	return (
 		<section className="rdi-card rdi-sources" aria-labelledby="rdi-sources-title">
@@ -23,22 +34,27 @@ export const SourcesPanel = ({ summary }: { summary: Summary }) => {
 			</div>
 
 			<ul className="rdi-legend">
-				{sources.map((source, index) => {
+				{active.map((source) => {
 					const issues = scanned[source.slug]?.issues ?? 0;
 					return (
-						<li key={source.slug} className={source.available ? '' : 'is-unavailable'}>
-							<span className="rdi-legend__swatch" style={{ backgroundColor: pluginColor(source.slug, index) }} aria-hidden="true" />
+						<li key={source.slug}>
+							<span className="rdi-legend__swatch" style={{ backgroundColor: pluginColor(source.slug, sources.indexOf(source)) }} aria-hidden="true" />
 							<span className="rdi-legend__name">{source.label}</span>
 							<span className="rdi-legend__status">
-								{source.available
-									? (issues ? sprintf(/* translators: %d: number of issues. */ _n('%d issue', '%d issues', issues, 'onehop-redirect-checker'), issues) : __('No issues', 'onehop-redirect-checker'))
-									: __('Not active', 'onehop-redirect-checker')}
+								{issues ? sprintf(/* translators: %d: number of issues. */ _n('%d issue', '%d issues', issues, 'onehop-redirect-checker'), issues) : __('No issues', 'onehop-redirect-checker')}
 							</span>
-							<span className="rdi-legend__value">{source.available ? compact(source.rules) : '—'}</span>
+							<span className="rdi-legend__value">{compact(source.rules)}</span>
 						</li>
 					);
 				})}
 			</ul>
+
+			{inactive.length > 0 && (
+				<p className="rdi-legend__more">
+					{sprintf(/* translators: %d: number of plugins. */ _n('%d more supported plugin is not active', '%d more supported plugins are not active', inactive.length, 'onehop-redirect-checker'), inactive.length)}
+					<Button className="rdi-legend__info" size="small" icon={info} label={about} showTooltip />
+				</p>
+			)}
 		</section>
 	);
 };

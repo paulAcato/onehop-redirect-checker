@@ -144,7 +144,19 @@ check( 'duplicate fix switches off the loser only', $i[0]['fix']['rules'][0]['so
 
 [ $i, $c ] = analyse( [ new Rule( 'redirection', '1', '/c', '/one' ), new Rule( 'safe-redirect-manager', '2', '/c', '/two' ) ] );
 check( 'conflict detected', $c['conflict'] ?? 0, 1 );
-check( 'conflict has no automatic fix', $i[0]['fix'] ?? [], [] );
+check( 'conflict fix keeps one rule of the person\'s choice', [ $i[0]['fix']['action'] ?? null, $i[0]['fix']['candidates'] ?? null ], [ 'keep', [ 0, 1 ] ] );
+
+$normalizer = new Url_Normalizer( 'https://example.test/', 'https://example.test/' );
+$rules      = [ new Rule( 'redirection', '1', '/c', '/one' ), new Rule( 'custom', '2', '/c', '/two' ) ];
+$matcher    = new Matcher( $normalizer, microtime( true ) + 10 );
+$matcher->add( $rules );
+$i = ( new Analyzer( $matcher, $normalizer, microtime( true ) + 10, [ 'redirection' ] ) )->run( $rules );
+check( 'conflict fix can only keep the rule of a read-only source', $by_type( $i, 'conflict' )[0]['fix']['candidates'] ?? null, [ 1 ] );
+$rules   = [ new Rule( 'custom', '1', '/c', '/one' ), new Rule( 'custom', '2', '/c', '/two' ) ];
+$matcher = new Matcher( $normalizer, microtime( true ) + 10 );
+$matcher->add( $rules );
+$i = ( new Analyzer( $matcher, $normalizer, microtime( true ) + 10, [ 'redirection' ] ) )->run( $rules );
+check( 'conflict of two read-only rules gets no automatic fix', $by_type( $i, 'conflict' )[0]['fix'] ?? [], [] );
 
 [ , $c ] = analyse( [ new Rule( 'redirection', '1', '^/blog/(.*)$', '/news/$1', 301, Rule::MATCH_REGEX ), new Rule( 'redirection', '2', '^/news/(.+)$', '/blog/$1', 301, Rule::MATCH_REGEX ) ] );
 check( 'regex rules looping into each other', $c['loop'] ?? 0, 1 );
@@ -178,6 +190,7 @@ check( 'regex: catastrophic backtracking returns quickly', [ $evil, microtime( t
 
 [ $i, $c ] = analyse( [ $re( '^/(unclosed', '/x' ) ] );
 check( 'regex: invalid pattern reported as broken', [ $c['broken'] ?? 0, str_contains( $i[0]['suggestion'] ?? '', 'invalid' ) ], [ 1, true ] );
+check( 'regex: invalid pattern fix switches it off', $i[0]['fix']['action'] ?? null, 'disable' );
 
 check( 'regex sample: digits', $m->sample_key( $re( '^/archive/(\\d+)/(.*)$', '/a/$1' ) ), '/archive/1/sample' );
 check( 'regex sample: keeps case for case-sensitive rules', $m->sample_key( $re( '^/Blog/(.*)$', '/b/$1', true, true ) ), '/Blog/sample' );
@@ -213,7 +226,34 @@ check( 'chain fix writes the raw target, not the decoded key', $i[0]['fix']['to'
 [ $i ] = analyse( [ new Rule( 'redirection', '1', '/old', '/mid' ), new Rule( 'redirection', '2', '/mid', 'https://example.test/sub/new/' ) ] );
 check( 'chain fix keeps the absolute target as stored', $i[0]['fix']['to'] ?? null, 'https://example.test/sub/new/' );
 [ $i ] = analyse( [ new Rule( 'redirection', '1', '/old', '/mid' ), new Rule( 'redirection', '2', '/mid', '/a"b' ) ] );
-check( 'chain to an unsafe target gets no automatic fix', $i[0]['fix'] ?? [], [] );
+check( 'chain to an unsafe target lets the person choose for its first rule', [ $i[0]['fix']['action'] ?? null, array_column( $i[0]['fix']['rules'] ?? [], 'id' ) ], [ 'choose', [ '1' ] ] );
+
+// Broken target: the rule to change is the one pointing at the missing page (the last hop).
+[ $i ] = analyse( [ new Rule( 'redirection', '1', '/b1', '/b2' ), new Rule( 'redirection', '2', '/b2', '/gone' ) ] );
+$broken = array_values( array_filter( $by_type( $i, 'broken' ), static fn( $issue ) => '/b1' === $issue['source_url'] ) )[0] ?? [];
+check( 'broken target fix changes the last rule, by choice', [ $broken['fix']['action'] ?? null, array_column( $broken['fix']['rules'] ?? [], 'id' ) ], [ 'choose', [ '2' ] ] );
+
+// A chain that leads into a loop: the person points its first rule somewhere that loads.
+[ $i ] = analyse( [ new Rule( 'redirection', '1', '/in', '/l1' ), new Rule( 'redirection', '2', '/l1', '/l2' ), new Rule( 'redirection', '3', '/l2', '/l1' ) ] );
+$lead = array_values( array_filter( $by_type( $i, 'chain' ), static fn( $issue ) => '/in' === $issue['source_url'] ) )[0] ?? [];
+check( 'chain into a loop lets the person choose for its first rule', [ $lead['fix']['action'] ?? null, array_column( $lead['fix']['rules'] ?? [], 'id' ) ], [ 'choose', [ '1' ] ] );
+
+// Fix by choice: the typed target.
+$chosen = static function ( string $to, array $path ) {
+	try {
+		return ( new ReflectionMethod( Onehop\RedirectChecker\Includes\Fixer::class, 'chosen_target' ) )->invoke( null, $to, $path );
+	} catch ( RuntimeException $error ) {
+		return 'refused';
+	}
+};
+check( 'chosen target: a path is kept as typed', $chosen( " /contact/\n", [ '/a', '/a', '/b' ] ), '/contact/' );
+check( 'chosen target: a URL on this site is allowed', $chosen( 'https://example.test/contact/', [ '/a' ] ), 'https://example.test/contact/' );
+check( 'chosen target: another host is refused', $chosen( 'https://evil.example/x', [ '/a' ] ), 'refused' );
+check( 'chosen target: protocol-relative is refused', $chosen( '//evil.example/x', [ '/a' ] ), 'refused' );
+check( 'chosen target: backslash host is refused', $chosen( '/\\evil.example', [ '/a' ] ), 'refused' );
+check( 'chosen target: a relative word is refused', $chosen( 'contact', [ '/a' ] ), 'refused' );
+check( 'chosen target: the rule\'s own URL is refused', $chosen( '/A/', [ '/a' ] ), 'refused' );
+check( 'chosen target: an earlier URL on the path is refused (it would close a loop)', $chosen( '/c', [ '/a', '/a', '/b', '/b', '/c', '/c', '/a' ] ), 'refused' );
 
 // Schedule: Monday 10:15 Amsterdam, scans on Mondays and Wednesdays at 03:00 and 14:00 → Monday 14:00.
 $after = ( new DateTimeImmutable( '2026-11-16 10:15', wp_timezone() ) )->getTimestamp();

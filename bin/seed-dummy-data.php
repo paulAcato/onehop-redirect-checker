@@ -53,6 +53,7 @@ $seed_redirection = [
 	[ '/self', '/self' ],
 	[ '^/blog/(.*)$', '/news/$1', true ],
 	[ '^/news/(.+)$', '/blog/$1', true ],
+	[ '^/(unclosed', '/never', true ], // Invalid regex: never fires, reported as broken.
 	[ '/old-pricing', '/pricing-2019' ],
 	[ '/dup-source', '/contact' ],
 	[ '/conflict-source', '/contact' ],

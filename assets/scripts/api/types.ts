@@ -168,18 +168,29 @@ export interface FixRule {
 }
 
 export interface Fix {
-	/** retarget: point the rules to `to`; disable: switch them off; break: a loop, see FixModal. */
-	action: 'retarget' | 'disable' | 'break';
+	/**
+	 * retarget: point the rules to `to`; disable: switch them off; break: a loop, keep: a conflict,
+	 * choose: the person points the rule to a URL or switches it off. See FixModal.
+	 */
+	action: 'retarget' | 'disable' | 'break' | 'keep' | 'choose';
 	to?: string;
 	rules: FixRule[];
-	/** break: indexes in `rules` whose URL may be kept (nothing else redirects it). */
+	/** break: indexes in `rules` whose URL may be kept (nothing else redirects it); keep: rules that may stay. */
 	candidates?: number[];
 	/** Rules the fix relies on without changing them. */
 	requires?: FixRule[];
 }
 
+/** What the person chose in the fix dialog; sent with the fix. */
+export interface FixChoice {
+	keep: number;
+	mode: '' | 'retarget' | 'disable';
+	to: string;
+}
+
 export interface Fixed {
-	action: Fix['action'];
+	/** A fix by choice is stored as what was done: retarget or disable. */
+	action: Exclude<Fix['action'], 'choose'>;
 	changes: { source: string; id: string; from: string; result: 'retargeted' | 'disabled' | 'removed' }[];
 	by: string;
 	at: string;

@@ -261,6 +261,12 @@ body.rdi-page {
 				border-color: var(--rdi-border-strong) !important; // Core sets it inline-specific.
 			}
 
+			// Core draws control labels (radio groups, text fields) in a fixed near-black.
+			.components-base-control__label,
+			.components-radio-control__label {
+				color: var(--rdi-ink);
+			}
+
 			// Core draws the off thumb in a fixed near-black (invisible here) and the on thumb in
 			// white on our light accent. Its design tokens decide both, so set those per scheme.
 			.components-form-toggle {
@@ -377,4 +383,10 @@ body.rdi-page {
 			outline-offset: -2px;
 		}
 	}
+}
+
+// Core tooltips are one line; a longer explanation wraps instead of crossing the screen.
+.rdi-page .components-tooltip {
+	max-inline-size: min(22rem, calc(100vw - 2rem));
+	white-space: normal;
 }
