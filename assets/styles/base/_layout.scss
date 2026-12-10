@@ -76,6 +76,13 @@
 		}
 	}
 
+	// Buttons at the end of a card's header (e.g. fix in one go).
+	&__actions {
+		display: flex;
+		gap: 0.5lh;
+		margin-inline-start: auto;
+	}
+
 	&__meta {
 		margin: 0;
 		color: $ink-muted;

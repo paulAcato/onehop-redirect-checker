@@ -52,36 +52,7 @@ final class Rest_Controller extends Singleton {
 				'methods'             => WP_REST_Server::READABLE,
 				'permission_callback' => $manage,
 				'callback'            => [ $this, 'issues' ],
-				'args'                => [
-					'scan'     => [
-						'type'              => 'integer',
-						'minimum'           => 0,
-						'default'           => 0,
-						'sanitize_callback' => 'absint',
-					],
-					'types'    => [
-						'type'    => 'array',
-						'items'   => [
-							'type' => 'string',
-							'enum' => Analyzer::TYPES,
-						],
-						'default' => [],
-					],
-					'plugin'   => [
-						'type'              => 'string',
-						'default'           => '',
-						'sanitize_callback' => 'sanitize_key',
-					],
-					'search'   => [
-						'type'              => 'string',
-						'default'           => '',
-						'maxLength'         => 200,
-						'sanitize_callback' => 'sanitize_text_field',
-					],
-					'regex'    => [
-						'type'    => 'boolean',
-						'default' => false,
-					],
+				'args'                => self::issue_filter_args() + [
 					'page'     => [
 						'type'    => 'integer',
 						'minimum' => 1,
@@ -92,6 +63,38 @@ final class Rest_Controller extends Singleton {
 						'minimum' => 1,
 						'maximum' => 100,
 						'default' => 20,
+					],
+				],
+			]
+		);
+
+		// Fix in one go: the open issues in the list's filter whose fix needs no choice (preview),
+		// then exactly those IDs (apply).
+		register_rest_route(
+			self::NAMESPACE,
+			'/issues/bulk-fix',
+			[
+				[
+					'methods'             => WP_REST_Server::READABLE,
+					'permission_callback' => $manage,
+					'callback'            => [ $this, 'bulk_fix_preview' ],
+					'args'                => self::issue_filter_args(),
+				],
+				[
+					'methods'             => WP_REST_Server::CREATABLE,
+					'permission_callback' => $manage,
+					'callback'            => [ $this, 'bulk_fix' ],
+					'args'                => [
+						'ids' => [
+							'type'     => 'array',
+							'items'    => [
+								'type'    => 'integer',
+								'minimum' => 1,
+							],
+							'minItems' => 1,
+							'maxItems' => Fixer::BULK_MAX,
+							'required' => true,
+						],
 					],
 				],
 			]
@@ -586,6 +589,108 @@ final class Rest_Controller extends Singleton {
 			return new WP_REST_Response( Scanner::run( $first ? 'activation' : 'manual' ), 201 );
 		} catch ( \RuntimeException $error ) {
 			return new WP_Error( 'onehop_redirect_checker_scan_failed', $error->getMessage(), [ 'status' => 409 === $error->getCode() ? 409 : 500 ] );
+		}
+	}
+
+	/**
+	 * Arguments that filter the issue list (also used to pick the issues to fix in one go).
+	 *
+	 * @return array<string, array>
+	 */
+	private static function issue_filter_args(): array {
+		return [
+			'scan'   => [
+				'type'              => 'integer',
+				'minimum'           => 0,
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
+			],
+			'types'  => [
+				'type'    => 'array',
+				'items'   => [
+					'type' => 'string',
+					'enum' => Analyzer::TYPES,
+				],
+				'default' => [],
+			],
+			'plugin' => [
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => 'sanitize_key',
+			],
+			'search' => [
+				'type'              => 'string',
+				'default'           => '',
+				'maxLength'         => 200,
+				'sanitize_callback' => 'sanitize_text_field',
+			],
+			'regex'  => [
+				'type'    => 'boolean',
+				'default' => false,
+			],
+		];
+	}
+
+	/**
+	 * Fix in one go, preview: the open issues in the filter whose fix needs no choice.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 *
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function bulk_fix_preview( WP_REST_Request $request ) {
+		$error = $this->not_installed();
+		if ( $error ) {
+			return $error;
+		}
+
+		$scan_id = (int) $request['scan'];
+		if ( ! $scan_id ) {
+			$latest  = Log_Repository::latest_scan();
+			$scan_id = $latest ? $latest['id'] : 0;
+		}
+
+		$items = [];
+		$page  = 0;
+		$total = $scan_id ? 1 : 0;
+		$full  = false;
+		while ( $page * 100 < $total && ! $full ) {
+			++$page;
+			try {
+				$result = Log_Repository::issues( $scan_id, array_map( 'strval', (array) $request['types'] ), (string) $request['plugin'], (string) $request['search'], $page, 100, (bool) $request['regex'] );
+			} catch ( \InvalidArgumentException $e ) {
+				return new WP_Error( 'onehop_redirect_checker_invalid_regex', $e->getMessage(), [ 'status' => 400 ] );
+			}
+			$total = (int) $result['total'];
+
+			foreach ( $result['items'] as $issue ) {
+				if ( Fixer::is_bulkable( $issue ) && count( $items ) < Fixer::BULK_MAX ) {
+					$items[] = [
+						'id'         => (int) $issue['id'],
+						'type'       => (string) $issue['type'],
+						'source_url' => (string) $issue['source_url'],
+						'fix'        => $issue['fix'],
+					];
+				}
+			}
+			$full = count( $items ) >= Fixer::BULK_MAX;
+		}
+
+		return new WP_REST_Response( [ 'items' => $items ] );
+	}
+
+	/**
+	 * Fix in one go: apply the fixes of the given issues.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 *
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function bulk_fix( WP_REST_Request $request ) {
+		try {
+			return new WP_REST_Response( Fixer::apply_many( array_map( 'intval', (array) $request['ids'] ) ) );
+		} catch ( \RuntimeException $error ) {
+			return new WP_Error( 'onehop_redirect_checker_fix_failed', $error->getMessage(), [ 'status' => 409 ] );
 		}
 	}
 

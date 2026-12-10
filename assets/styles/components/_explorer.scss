@@ -837,3 +837,33 @@ $panel-radius-y: inset($issue-radius, "#{$issue-border} + #{$issue-padding-block
 		justify-content: flex-end;
 	}
 }
+
+// Fix in one go: the issues it will fix, and what each becomes.
+.rdi-bulk-fix {
+	&__list {
+		display: grid;
+		gap: 0.375lh;
+		max-block-size: 50vh;
+		margin: 0 0 0.75lh;
+		padding: 0;
+		overflow-y: auto;
+		overflow-wrap: anywhere;
+		list-style: none;
+
+		li {
+			margin: 0;
+			padding-block: 0.375lh;
+			border-block-end: 1px solid $hairline;
+			font-size: 13px;
+		}
+	}
+
+	&__type {
+		font-weight: 600;
+	}
+
+	&__outcome {
+		display: block;
+		color: $ink-secondary;
+	}
+}

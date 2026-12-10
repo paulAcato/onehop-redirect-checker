@@ -8,6 +8,7 @@ import { useDebounced, useResource } from '../api/hooks';
 import type { Issue, Paged, SourceSummary, TypeCounts } from '../api/types';
 import { useMultiSource } from '../lib/context';
 import { GROUPS, groupCount, groupLabel, type Group } from '../lib/meta';
+import { BulkFix } from './BulkFix';
 import { EmptyState } from './EmptyState';
 import { IssueCard } from './IssueCard';
 
@@ -33,18 +34,18 @@ export const IssueExplorer = ({ scanId, counts, sources, group, onGroup }: Props
 	// Any filter change starts at page 1.
 	useEffect(() => setPage(1), [group, plugin, query, regex, scanId]);
 
-	const path = useMemo(
-		() => route('/issues', {
+	// The list's filter; fixing in one go offers the same issues.
+	const filter = useMemo(
+		() => ({
 			scan: scanId,
 			types: 'all' === group ? undefined : GROUPS[group],
 			plugin,
 			search: query,
 			regex: regex && query ? 1 : undefined,
-			page,
-			per_page: PER_PAGE,
 		}),
-		[scanId, group, plugin, query, regex, page]
+		[scanId, group, plugin, query, regex]
 	);
+	const path = useMemo(() => route('/issues', { ...filter, page, per_page: PER_PAGE }), [filter, page]);
 
 	const { data, loading, error } = useResource<Paged<Issue>>(path);
 
@@ -65,6 +66,9 @@ export const IssueExplorer = ({ scanId, counts, sources, group, onGroup }: Props
 			<header className="rdi-card__header">
 				<h2 id="rdi-explorer-title" tabIndex={-1}>{__('Issues', 'onehop-redirect-checker')}</h2>
 				{loading && <Spinner />}
+				<div className="rdi-card__actions">
+					<BulkFix query={filter} />
+				</div>
 			</header>
 
 			<div className="rdi-tabs" role="group" aria-label={__('Filter by issue type', 'onehop-redirect-checker')}>

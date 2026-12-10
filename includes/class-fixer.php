@@ -25,6 +25,80 @@ final class Fixer {
 	const LOCK = 'onehop_redirect_checker_write_lock';
 
 	/**
+	 * Fixes that need no choice, so they can be applied to many issues in one go.
+	 */
+	const BULK_ACTIONS = [ 'retarget', 'disable' ];
+
+	/**
+	 * Most issues fixed in one go.
+	 */
+	const BULK_MAX = 200;
+
+	/**
+	 * Whether an issue can be fixed in one go with others: open, with a fix that needs no choice.
+	 *
+	 * @param array $issue Issue as Log_Repository returns it.
+	 *
+	 * @return bool
+	 */
+	public static function is_bulkable( array $issue ): bool {
+		return empty( $issue['fixed'] ) && is_array( $issue['fix'] ?? null ) && in_array( $issue['fix']['action'] ?? '', self::BULK_ACTIONS, true );
+	}
+
+	/**
+	 * Apply the fixes of several issues in one go, one write lock for all. Each is checked against
+	 * the plugin as for a single fix; one that fails doesn't stop the others. An issue that an
+	 * earlier fix in the batch closed (a chain shortened with a longer one) counts as fixed.
+	 *
+	 * @param int[] $issue_ids Issue IDs (at most BULK_MAX), in the order to apply them.
+	 *
+	 * @return array{fixed:int[], failed:array<int, array{id:int, message:string}>}
+	 *
+	 * @throws \RuntimeException When another change or a scan is running.
+	 */
+	public static function apply_many( array $issue_ids ): array {
+		if ( Scanner::is_running() || ! Lock::acquire( self::LOCK, 10 * MINUTE_IN_SECONDS ) ) {
+			throw new \RuntimeException( __( 'Another change or a scan is running. Try again in a moment.', 'onehop-redirect-checker' ), 409 ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Shown as text.
+		}
+
+		$fixed  = [];
+		$failed = [];
+		try {
+			foreach ( array_slice( array_unique( array_map( 'intval', $issue_ids ) ), 0, self::BULK_MAX ) as $issue_id ) {
+				$issue = Log_Repository::issue( $issue_id );
+				if ( $issue && ! empty( $issue['fixed'] ) ) {
+					$fixed[] = $issue_id;
+					continue;
+				}
+				if ( ! $issue || ! self::is_bulkable( $issue ) ) {
+					$failed[] = [
+						'id'      => $issue_id,
+						'message' => __( 'This issue needs a choice. Fix it on its own.', 'onehop-redirect-checker' ),
+					];
+					continue;
+				}
+
+				try {
+					self::apply_locked( $issue_id, 0, '', '' );
+					$fixed[] = $issue_id;
+				} catch ( \RuntimeException $error ) {
+					$failed[] = [
+						'id'      => $issue_id,
+						'message' => $error->getMessage(),
+					];
+				}
+			}
+		} finally {
+			Lock::release( self::LOCK );
+		}
+
+		return [
+			'fixed'  => $fixed,
+			'failed' => $failed,
+		];
+	}
+
+	/**
 	 * Apply the fix of an issue.
 	 *
 	 * @param int    $issue_id Issue ID.
