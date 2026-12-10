@@ -363,7 +363,7 @@ final class Log_Repository {
 
 		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- The compile error is reported below.
 		if ( false === @preg_match( $pattern, '' ) ) {
-			throw new \InvalidArgumentException( __( 'This is not a valid regular expression.', 'onehop-redirect-checker' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+			throw new \InvalidArgumentException( __( 'This is not a valid regular expression.', 'onehop-redirect-checker' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Shown as text.
 		}
 
 		return $pattern;
@@ -389,7 +389,7 @@ final class Log_Repository {
 		$types    = implode( ',', array_values( array_intersect( $types, Analyzer::TYPES ) ) );
 		$per_page = max( 1, min( 100, $per_page ) );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table, which has no WordPress API.
 		$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, source_url, target_url, hops FROM %i WHERE scan_id = %d AND ( %s = '' OR FIND_IN_SET( type, %s ) ) AND ( %s = '' OR FIND_IN_SET( %s, plugins ) ) ORDER BY FIELD( severity, 'critical', 'high', 'medium', 'low' ), FIELD( type, 'loop', 'chain', 'conflict', 'noop', 'duplicate', 'redundant', 'shadow', 'broken' ), id LIMIT %d", $table, $scan_id, $types, $types, $plugin, $plugin, self::MAX_REGEX_ROWS ), ARRAY_A );
 
 		// Untrusted pattern: a PCRE error (such as the backtrack limit) counts as no match, and the

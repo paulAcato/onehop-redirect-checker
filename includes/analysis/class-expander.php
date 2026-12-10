@@ -193,7 +193,7 @@ final class Expander {
 			return [];
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table, which has no WordPress API.
 		$urls = array_map( 'strval', (array) $wpdb->get_col( $wpdb->prepare( 'SELECT url FROM %i GROUP BY url ORDER BY MAX(id) DESC LIMIT %d', $table, self::MAX_CONTENT ) ) );
 
 		// Redirection stores markup as entities; decoding them would rebuild it. Such URLs are skipped.

@@ -56,7 +56,7 @@ final class Eps_301 implements Source, Writable, Purgeable {
 			return false;
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		return null !== $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $this->table(), 'url_from' ) );
 	}
 
@@ -80,7 +80,7 @@ final class Eps_301 implements Source, Writable, Purgeable {
 	public function count(): int {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE status <> 'inactive'", $this->table() ) );
 	}
 
@@ -90,7 +90,7 @@ final class Eps_301 implements Source, Writable, Purgeable {
 	public function skipped(): int {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		return max( 0, (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $this->table() ) ) - $this->count() );
 	}
 
@@ -105,7 +105,7 @@ final class Eps_301 implements Source, Writable, Purgeable {
 	public function rules( int $offset, int $limit ): array {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, url_from, url_to, status, type FROM %i WHERE status <> 'inactive' ORDER BY id LIMIT %d OFFSET %d", $this->table(), $limit, $offset ) );
 
 		// One query for the whole batch instead of one per get_permalink().
@@ -151,7 +151,7 @@ final class Eps_301 implements Source, Writable, Purgeable {
 	public function find( string $id ): ?Rule {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		$row = $wpdb->get_row( $wpdb->prepare( "SELECT id, url_from, url_to, status, type FROM %i WHERE id = %d AND status <> 'inactive'", $this->table(), absint( $id ) ) );
 
 		return $row ? $this->to_rule( $row ) : null;
@@ -174,7 +174,7 @@ final class Eps_301 implements Source, Writable, Purgeable {
 	public function create( Rule $rule ): bool {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return $rule->is_exact() && false !== $wpdb->insert(
 			$this->table(),
 			[
@@ -196,7 +196,7 @@ final class Eps_301 implements Source, Writable, Purgeable {
 	public function retarget( string $id, string $to ): bool {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return false !== $wpdb->update(
 			$this->table(),
 			[
@@ -217,7 +217,7 @@ final class Eps_301 implements Source, Writable, Purgeable {
 	public function disable( string $id ): string {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return false !== $wpdb->update( $this->table(), [ 'status' => 'inactive' ], [ 'id' => absint( $id ) ], [ '%s' ], [ '%d' ] ) ? 'disabled' : '';
 	}
 
@@ -236,7 +236,7 @@ final class Eps_301 implements Source, Writable, Purgeable {
 	public function delete_stored( string $id ): bool {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return (bool) $wpdb->delete( $this->table(), [ 'id' => absint( $id ) ], [ '%d' ] );
 	}
 
@@ -253,7 +253,7 @@ final class Eps_301 implements Source, Writable, Purgeable {
 			return false !== $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $this->table() ) );
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return false !== $wpdb->query( $wpdb->prepare( 'DELETE FROM %i', $this->table() ) );
 	}
 

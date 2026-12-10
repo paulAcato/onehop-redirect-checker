@@ -190,7 +190,7 @@ final class Retention extends Singleton {
 		}
 
 		if ( Scanner::is_running() || ! Lock::acquire( self::LOCK_OPTION, 10 * MINUTE_IN_SECONDS ) ) {
-			throw new \RuntimeException( __( 'A scan or cleanup is running. Try again in a moment.', 'onehop-redirect-checker' ), 409 ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+			throw new \RuntimeException( __( 'A scan or cleanup is running. Try again in a moment.', 'onehop-redirect-checker' ), 409 ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Shown as text.
 		}
 
 		try {
@@ -221,7 +221,7 @@ final class Retention extends Singleton {
 
 		$cutoff = 0 === $days ? gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ) : gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
 		do {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table, which has no WordPress API.
 			$batch = (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s LIMIT %d', Installer::fixes_table(), $cutoff, self::BATCH ) );
 		} while ( self::BATCH === $batch );
 	}
@@ -240,7 +240,7 @@ final class Retention extends Singleton {
 		$issues = Installer::issues_table();
 
 		// Everything older than the $keep-th newest scan (keep 0: everything).
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table, which has no WordPress API.
 		$threshold = 0 === $keep ? PHP_INT_MAX : (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM %i WHERE status <> 'running' ORDER BY id DESC LIMIT 1 OFFSET %d", $scans, $keep - 1 ) );
 		if ( ! $threshold ) {
 			return 0;
@@ -248,7 +248,7 @@ final class Retention extends Singleton {
 
 		$deleted = 0;
 		do {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table, which has no WordPress API.
 			$ids = array_map( 'absint', (array) $wpdb->get_col( $wpdb->prepare( "SELECT id FROM %i WHERE id < %d AND status <> 'running' ORDER BY id LIMIT %d", $scans, $threshold, self::BATCH ) ) );
 			if ( ! $ids ) {
 				break;

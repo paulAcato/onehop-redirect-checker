@@ -54,7 +54,7 @@ trait Reads_Storage {
 		}
 
 		// allowed_classes=false prevents object injection; @ because third-party data may be corrupt.
-		$data = @unserialize( trim( $value ), [ 'allowed_classes' => false ] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize, WordPress.PHP.NoSilencedErrors.Discouraged
+		$data = @unserialize( trim( $value ), [ 'allowed_classes' => false ] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize, WordPress.PHP.NoSilencedErrors.Discouraged -- Other plugins store serialized data; no classes allowed, bad data is expected.
 
 		return false === $data ? null : $data;
 	}

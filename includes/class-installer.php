@@ -324,7 +324,7 @@ final class Installer extends Singleton {
 		delete_option( 'onehop_redirect_checker_seed' );
 		delete_transient( Presence::PRESENCE );
 		// Per-user live-check locks.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table, which has no WordPress API.
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name LIKE %s', $wpdb->options, $wpdb->esc_like( Live_Checker::LOCK_PREFIX ) . '%' ) );
 		wp_clear_scheduled_hook( Retention::HOOK );
 		wp_clear_scheduled_hook( Scheduler::HOOK );
@@ -382,7 +382,7 @@ final class Installer extends Singleton {
 	public static function table_exists( string $table ): bool {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table, which has no WordPress API.
 		return $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
 	}
 }

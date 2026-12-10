@@ -38,7 +38,7 @@ final class Lock {
 		// "<timestamp>:<token>": the timestamp decides staleness, the token ownership.
 		$value = time() . ':' . wp_generate_password( 16, false );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Atomic INSERT IGNORE / compare-and-delete; the options API can't lock.
 		$inserted = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO %i (option_name, option_value, autoload) VALUES (%s, %s, 'off')", $wpdb->options, $name, $value ) );
 		if ( 1 === (int) $inserted ) {
 			self::flush( $name );
@@ -51,7 +51,7 @@ final class Lock {
 			return false;
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Atomic INSERT IGNORE / compare-and-delete; the options API can't lock.
 		$updated = $wpdb->query( $wpdb->prepare( 'UPDATE %i SET option_value = %s WHERE option_name = %s AND option_value = %s', $wpdb->options, $value, $name, (string) $current ) );
 		self::flush( $name );
 
@@ -75,11 +75,11 @@ final class Lock {
 		global $wpdb;
 
 		if ( isset( self::$held[ $name ] ) ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Atomic INSERT IGNORE / compare-and-delete; the options API can't lock.
 			$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name = %s AND option_value = %s', $wpdb->options, $name, self::$held[ $name ] ) );
 			unset( self::$held[ $name ] );
 		} else {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Atomic INSERT IGNORE / compare-and-delete; the options API can't lock.
 			$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name = %s', $wpdb->options, $name ) );
 		}
 		self::flush( $name );
@@ -110,7 +110,7 @@ final class Lock {
 	private static function value( string $name ): ?string {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Atomic INSERT IGNORE / compare-and-delete; the options API can't lock.
 		$value = $wpdb->get_var( $wpdb->prepare( 'SELECT option_value FROM %i WHERE option_name = %s', $wpdb->options, $name ) );
 
 		return null === $value ? null : (string) $value;

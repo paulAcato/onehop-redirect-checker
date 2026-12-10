@@ -77,7 +77,7 @@ final class Smartcrawl implements Source, Writable, Purgeable {
 	public function count(): int {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE type BETWEEN 300 AND 399', $this->table() ) );
 	}
 
@@ -87,7 +87,7 @@ final class Smartcrawl implements Source, Writable, Purgeable {
 	public function skipped(): int {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		return max( 0, (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $this->table() ) ) - $this->count() );
 	}
 
@@ -102,7 +102,7 @@ final class Smartcrawl implements Source, Writable, Purgeable {
 	public function rules( int $offset, int $limit ): array {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id, source, destination, type, options FROM %i WHERE type BETWEEN 300 AND 399 ORDER BY id LIMIT %d OFFSET %d', $this->table(), $limit, $offset ) );
 
 		// One query for the whole batch instead of one per get_permalink().
@@ -155,7 +155,7 @@ final class Smartcrawl implements Source, Writable, Purgeable {
 	public function find( string $id ): ?Rule {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT id, source, destination, type, options FROM %i WHERE id = %d AND type BETWEEN 300 AND 399', $this->table(), absint( $id ) ) );
 
 		return $row ? $this->to_rule( $row ) : null;
@@ -181,7 +181,7 @@ final class Smartcrawl implements Source, Writable, Purgeable {
 		$exact = $rule->is_exact();
 		$path  = strtolower( untrailingslashit( $rule->path() ) );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return false !== $wpdb->insert(
 			$this->table(),
 			[
@@ -206,7 +206,7 @@ final class Smartcrawl implements Source, Writable, Purgeable {
 	public function retarget( string $id, string $to ): bool {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return false !== $wpdb->update( $this->table(), [ 'destination' => wp_json_encode( $to ) ], [ 'id' => absint( $id ) ], [ '%s' ], [ '%d' ] );
 	}
 
@@ -236,7 +236,7 @@ final class Smartcrawl implements Source, Writable, Purgeable {
 	public function delete_stored( string $id ): bool {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return (bool) $wpdb->delete( $this->table(), [ 'id' => absint( $id ) ], [ '%d' ] );
 	}
 
@@ -254,7 +254,7 @@ final class Smartcrawl implements Source, Writable, Purgeable {
 			return false !== $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $this->table() ) );
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return false !== $wpdb->query( $wpdb->prepare( 'DELETE FROM %i', $this->table() ) );
 	}
 
