@@ -8,7 +8,7 @@ Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Finds redirect loops, chains and redirects you don't need, across every redirect plugin on the site at once, and fixes the clear-cut ones.
+Finds redirect loops, chains and redirects you don't need, across every redirect plugin on the site at once, and helps you fix them.
 
 == Description ==
 
@@ -53,7 +53,8 @@ Under Tools → Onehop Redirect Checker:
 * Charts of the health score and of issues by severity over time.
 * A searchable, filterable list of issues, each showing the full redirect path and which plugin owns every hop. Search with plain text or, with the .* switch, a regular expression (such as `^/blog/`). When a scan finds nothing, an "All clear" overview shows the checks it passed.
 * **Verify live**: follows the real redirects of an issue over HTTP, on your own site only, to confirm what visitors get.
-* **Fix**: for chains and loops, a dialog lists every rule it changes before anything is written. A chain is shortened by pointing each of its rules straight at the final URL. A loop has no end, so you choose the URL that should load: its rule is switched off and every other URL in the loop redirects straight to it.
+* **Fix**: for chains and loops, a dialog lists every rule it changes before anything is written. A chain is shortened by pointing each of its rules straight at the final URL. A loop has no end, so you choose the URL that should load: its rule is switched off and every other URL in the loop redirects straight to it. A conflict asks which rule to keep; a broken target asks for another URL on your site, or to switch the rule off.
+* **Fix in one go**: every chain and every rule to switch off in the current filter, after a list of what each one becomes. Each rule is checked against its plugin first; one that changed is skipped and reported.
 * **Switch off rule**: a duplicate, self-redirect, redundant rule or rule hiding content is switched off, after you confirm it.
 * **Leftover redirects**: a redirect plugin that is no longer active but still holds rules is detected. Review its rules in a dialog, then migrate them into an active redirect plugin, delete single rules, or delete all of its data (and, for plugins with their own tables, the tables). Regex, wildcard and prefix rules are migrated as they are where the other plugin supports them; into a plugin that only holds exact rules (Simple 301 Redirects, 301 Redirects), they are copied as exact rules for the URLs your site is known to have: published content, the sources and targets of other rules, and URLs from Redirection's 404 log. Only plain paths become rules (no spaces, control characters, markup or `*`), and what is migrated is exactly what the dialog listed: if anything changed meanwhile, you are asked to review it again. On a multisite network, only a network administrator can drop another plugin's tables.
 * **Scan history** with a date picker (limited to the days that have scans) and sortable columns.
@@ -115,7 +116,7 @@ To rebuild `dist/` from a clone of that repository with Node 24 or newer: `npm c
 
 = Does it change my redirects on its own? =
 
-No. Scans only read. Rules change only when you choose Fix, Switch off rule or Migrate and confirm it.
+No. Scans only read. Rules change only when you choose Fix, Switch off rule, Fix in one go or Migrate and confirm it.
 
 = How does Fix break a loop? =
 
