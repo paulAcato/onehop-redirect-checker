@@ -238,6 +238,23 @@ check( 'broken target fix changes the last rule, by choice', [ $broken['fix']['a
 $lead = array_values( array_filter( $by_type( $i, 'chain' ), static fn( $issue ) => '/in' === $issue['source_url'] ) )[0] ?? [];
 check( 'chain into a loop lets the person choose for its first rule', [ $lead['fix']['action'] ?? null, array_column( $lead['fix']['rules'] ?? [], 'id' ) ], [ 'choose', [ '1' ] ] );
 
+// Fix by choice: the typed target.
+$chosen = static function ( string $to, array $path ) {
+	try {
+		return ( new ReflectionMethod( Onehop\RedirectChecker\Includes\Fixer::class, 'chosen_target' ) )->invoke( null, $to, $path );
+	} catch ( RuntimeException $error ) {
+		return 'refused';
+	}
+};
+check( 'chosen target: a path is kept as typed', $chosen( " /contact/\n", [ '/a', '/a', '/b' ] ), '/contact/' );
+check( 'chosen target: a URL on this site is allowed', $chosen( 'https://example.test/contact/', [ '/a' ] ), 'https://example.test/contact/' );
+check( 'chosen target: another host is refused', $chosen( 'https://evil.example/x', [ '/a' ] ), 'refused' );
+check( 'chosen target: protocol-relative is refused', $chosen( '//evil.example/x', [ '/a' ] ), 'refused' );
+check( 'chosen target: backslash host is refused', $chosen( '/\\evil.example', [ '/a' ] ), 'refused' );
+check( 'chosen target: a relative word is refused', $chosen( 'contact', [ '/a' ] ), 'refused' );
+check( 'chosen target: the rule\'s own URL is refused', $chosen( '/A/', [ '/a' ] ), 'refused' );
+check( 'chosen target: an earlier URL on the path is refused (it would close a loop)', $chosen( '/c', [ '/a', '/a', '/b', '/b', '/c', '/c', '/a' ] ), 'refused' );
+
 // Schedule: Monday 10:15 Amsterdam, scans on Mondays and Wednesdays at 03:00 and 14:00 → Monday 14:00.
 $after = ( new DateTimeImmutable( '2026-11-16 10:15', wp_timezone() ) )->getTimestamp();
 $next  = Scheduler::next_run( [ 'enabled' => true, 'days' => [ 1, 3 ], 'hours' => [ 3, 14 ] ], $after );

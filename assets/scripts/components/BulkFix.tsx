@@ -35,7 +35,7 @@ const outcome = (fix: Fix): string => {
 
 /**
  * Fix in one go every open issue in the list's filter whose fix needs no choice (chains, and rules
- * to switch off). Conflicts, loops and broken targets ask for a choice, so they are fixed one by one.
+ * to switch off). Issues that ask for a choice, and content a redirect hides, are fixed one by one.
  */
 export const BulkFix = ({ query }: Props) => {
 	const { data } = useResource<{ items: Item[] }>(route('/issues/bulk-fix', query));
@@ -119,7 +119,7 @@ export const BulkFix = ({ query }: Props) => {
 					) : (
 						<>
 							<p className="rdi-migrate__intro">
-								{__('These fixes need no choice: chains point straight to their end, and rules that do nothing or repeat another are switched off. Each rule is checked against its plugin first. Conflicts, loops and broken targets need a choice, so fix those one by one.', 'onehop-redirect-checker')}
+								{__('These fixes need no choice: chains point straight to their end; duplicate, redundant and self-redirecting rules and invalid regular expressions are switched off. Each rule is checked against its plugin first. Issues that need a choice are fixed one by one.', 'onehop-redirect-checker')}
 							</p>
 							<ul className="rdi-bulk-fix__list">
 								{items.map((item) => (

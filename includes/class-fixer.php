@@ -36,13 +36,15 @@ final class Fixer {
 
 	/**
 	 * Whether an issue can be fixed in one go with others: open, with a fix that needs no choice.
+	 * Not content a redirect hides: whether to remove the redirect or unpublish is the person's
+	 * call (also left out by Log_Repository::bulk_fixable()).
 	 *
 	 * @param array $issue Issue as Log_Repository returns it.
 	 *
 	 * @return bool
 	 */
 	public static function is_bulkable( array $issue ): bool {
-		return empty( $issue['fixed'] ) && is_array( $issue['fix'] ?? null ) && in_array( $issue['fix']['action'] ?? '', self::BULK_ACTIONS, true );
+		return empty( $issue['fixed'] ) && Analyzer::TYPE_SHADOW !== ( $issue['type'] ?? '' ) && is_array( $issue['fix'] ?? null ) && in_array( $issue['fix']['action'] ?? '', self::BULK_ACTIONS, true );
 	}
 
 	/**
@@ -160,7 +162,13 @@ final class Fixer {
 				throw new \RuntimeException( __( 'Choose what to do with the rule.', 'onehop-redirect-checker' ), 400 );
 			}
 			if ( 'retarget' === $mode ) {
-				$to = self::chosen_target( $to, (string) $fix['rules'][0]['from'] );
+				// Every URL on the issue's path: pointing back to one of them would loop (or stay broken).
+				$path = [ (string) $fix['rules'][0]['from'] ];
+				foreach ( (array) ( $issue['hops'] ?? [] ) as $hop ) {
+					$path[] = (string) ( $hop['from'] ?? '' );
+					$path[] = (string) ( $hop['to'] ?? '' );
+				}
+				$to = self::chosen_target( $to, $path );
 			}
 		}
 
@@ -319,16 +327,18 @@ final class Fixer {
 
 	/**
 	 * The URL a person typed for a fix by choice, made safe: trimmed, a path or a URL on this site
-	 * (no other host, no `//host` or `/\\host`), and not the rule's own source (that would loop).
+	 * (no other host, no `//host` or `/\\host`), and none of the URLs on the issue's redirect path:
+	 * the rule's own source would loop at once, an earlier URL would close a loop, and the old end
+	 * is the page that was missing.
 	 *
-	 * @param string $to   Typed URL.
-	 * @param string $from The rule's source.
+	 * @param string   $to   Typed URL.
+	 * @param string[] $path The rule's source and every URL on the issue's path.
 	 *
 	 * @return string Path or URL as it will be stored.
 	 *
 	 * @throws \RuntimeException When the URL can't be used.
 	 */
-	private static function chosen_target( string $to, string $from ): string {
+	private static function chosen_target( string $to, array $path ): string {
 		// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Shown as text (JSON/React).
 		$to = trim( (string) preg_replace( '/[\t\r\n]+/', '', $to ) );
 		if ( '' === $to ) {
@@ -341,8 +351,10 @@ final class Fixer {
 			throw new \RuntimeException( __( 'Enter a path such as /contact/, or a full URL on this site.', 'onehop-redirect-checker' ), 400 );
 		}
 
-		if ( Url_Normalizer::fold( $key ) === Url_Normalizer::fold( $normalizer->key( $from ) ) ) {
-			throw new \RuntimeException( __( 'The rule can\'t point to its own URL: that would be a loop.', 'onehop-redirect-checker' ), 400 );
+		foreach ( array_filter( $path ) as $url ) {
+			if ( Url_Normalizer::fold( $key ) === Url_Normalizer::fold( $normalizer->key( $url ) ) ) {
+				throw new \RuntimeException( __( 'This URL is already on the redirect path, so it would loop or stay broken. Choose a page that loads.', 'onehop-redirect-checker' ), 400 );
+			}
 		}
 		// phpcs:enable
 

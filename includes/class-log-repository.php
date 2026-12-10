@@ -401,21 +401,8 @@ final class Log_Repository {
 			if ( microtime( true ) > $deadline ) {
 				break;
 			}
-			$subjects = [ (string) $row['source_url'], (string) $row['target_url'] ];
-			foreach ( (array) json_decode( (string) $row['hops'], true ) as $hop ) {
-				$subjects[] = (string) ( $hop['from'] ?? '' );
-				$subjects[] = (string) ( $hop['to'] ?? '' );
-				$subjects[] = (string) ( $hop['rule']['from'] ?? '' );
-			}
-			foreach ( $subjects as $subject ) {
-				// Also per subject: one conflict can carry many hops.
-				if ( microtime( true ) > $deadline ) {
-					break 2;
-				}
-				if ( '' !== $subject && 1 === preg_match( $pattern, $subject ) ) {
-					$ids[] = (int) $row['id'];
-					break;
-				}
+			if ( self::row_matches( $row, $pattern, $deadline ) ) {
+				$ids[] = (int) $row['id'];
 			}
 		}
 
@@ -438,6 +425,84 @@ final class Log_Repository {
 			'items' => $items,
 			'total' => count( $ids ),
 		];
+	}
+
+	/**
+	 * Whether an issue's source, target or any hop matches a search regex. Untrusted pattern: a PCRE
+	 * error (such as the backtrack limit) counts as no match, and nothing matches after $deadline
+	 * (checked per subject too: one conflict can carry many hops).
+	 *
+	 * @param array  $row      Issue row with source_url, target_url and hops (JSON).
+	 * @param string $pattern  Compile-checked PCRE pattern.
+	 * @param float  $deadline microtime(true) after which nothing matches.
+	 *
+	 * @return bool
+	 */
+	private static function row_matches( array $row, string $pattern, float $deadline ): bool {
+		$subjects = [ (string) $row['source_url'], (string) $row['target_url'] ];
+		foreach ( (array) json_decode( (string) $row['hops'], true ) as $hop ) {
+			$subjects[] = (string) ( $hop['from'] ?? '' );
+			$subjects[] = (string) ( $hop['to'] ?? '' );
+			$subjects[] = (string) ( $hop['rule']['from'] ?? '' );
+		}
+
+		foreach ( $subjects as $subject ) {
+			if ( microtime( true ) > $deadline ) {
+				return false;
+			}
+			if ( '' !== $subject && 1 === preg_match( $pattern, $subject ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Open issues in a filter whose fix needs no choice (Fixer::BULK_ACTIONS), for fixing in one go:
+	 * selected in SQL, only the columns the preview shows. Content a redirect hides (shadow) is left
+	 * out: whether to remove the redirect or unpublish the content is the person's call.
+	 *
+	 * @param int    $scan_id Scan ID.
+	 * @param array  $types   Types to include (allowlisted); empty = all.
+	 * @param string $plugin  Source slug filter ('' = all).
+	 * @param string $search  Search in source/target/hops.
+	 * @param bool   $regex   Treat $search as a regular expression.
+	 * @param int    $limit   Most issues.
+	 *
+	 * @return array<int, array{id:int, type:string, source_url:string, fix:array}>
+	 *
+	 * @throws \InvalidArgumentException When $regex is set and the pattern is invalid.
+	 */
+	public static function bulk_fixable( int $scan_id, array $types, string $plugin, string $search, bool $regex, int $limit ): array {
+		global $wpdb;
+
+		$pattern = $regex && '' !== $search ? self::search_pattern( $search ) : '';
+		$types   = implode( ',', array_values( array_diff( array_intersect( $types ? $types : Analyzer::TYPES, Analyzer::TYPES ), [ Analyzer::TYPE_SHADOW ] ) ) );
+		$like    = '' === $search || $pattern ? '' : '%' . $wpdb->esc_like( $search ) . '%';
+
+		// The fix is stored as JSON with its action first (Analyzer::fix()).
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table, which has no WordPress API.
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, type, source_url, target_url, hops, fix FROM %i WHERE scan_id = %d AND ( fixed IS NULL OR fixed = '' ) AND ( fix LIKE %s OR fix LIKE %s ) AND FIND_IN_SET( type, %s ) AND ( %s = '' OR FIND_IN_SET( %s, plugins ) ) AND ( %s = '' OR source_url LIKE %s OR target_url LIKE %s OR hops LIKE %s ) ORDER BY FIELD( severity, 'critical', 'high', 'medium', 'low' ), FIELD( type, 'loop', 'chain', 'conflict', 'noop', 'duplicate', 'redundant', 'shadow', 'broken' ), id LIMIT %d", Installer::issues_table(), $scan_id, '{"action":"retarget"%', '{"action":"disable"%', $types, $plugin, $plugin, $like, $like, $like, $like, $pattern ? self::MAX_REGEX_ROWS : $limit ), ARRAY_A );
+
+		$items    = [];
+		$deadline = microtime( true ) + self::REGEX_SECONDS;
+		foreach ( $rows as $row ) {
+			if ( count( $items ) >= $limit || ( $pattern && microtime( true ) > $deadline ) ) {
+				break;
+			}
+			if ( $pattern && ! self::row_matches( $row, $pattern, $deadline ) ) {
+				continue;
+			}
+			$items[] = [
+				'id'         => (int) $row['id'],
+				'type'       => (string) $row['type'],
+				'source_url' => (string) $row['source_url'],
+				'fix'        => (array) json_decode( (string) $row['fix'], true ),
+			];
+		}
+
+		return $items;
 	}
 
 	/**

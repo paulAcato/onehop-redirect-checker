@@ -650,30 +650,10 @@ final class Rest_Controller extends Singleton {
 			$scan_id = $latest ? $latest['id'] : 0;
 		}
 
-		$items = [];
-		$page  = 0;
-		$total = $scan_id ? 1 : 0;
-		$full  = false;
-		while ( $page * 100 < $total && ! $full ) {
-			++$page;
-			try {
-				$result = Log_Repository::issues( $scan_id, array_map( 'strval', (array) $request['types'] ), (string) $request['plugin'], (string) $request['search'], $page, 100, (bool) $request['regex'] );
-			} catch ( \InvalidArgumentException $e ) {
-				return new WP_Error( 'onehop_redirect_checker_invalid_regex', $e->getMessage(), [ 'status' => 400 ] );
-			}
-			$total = (int) $result['total'];
-
-			foreach ( $result['items'] as $issue ) {
-				if ( Fixer::is_bulkable( $issue ) && count( $items ) < Fixer::BULK_MAX ) {
-					$items[] = [
-						'id'         => (int) $issue['id'],
-						'type'       => (string) $issue['type'],
-						'source_url' => (string) $issue['source_url'],
-						'fix'        => $issue['fix'],
-					];
-				}
-			}
-			$full = count( $items ) >= Fixer::BULK_MAX;
+		try {
+			$items = $scan_id ? Log_Repository::bulk_fixable( $scan_id, array_map( 'strval', (array) $request['types'] ), (string) $request['plugin'], (string) $request['search'], (bool) $request['regex'], Fixer::BULK_MAX ) : [];
+		} catch ( \InvalidArgumentException $e ) {
+			return new WP_Error( 'onehop_redirect_checker_invalid_regex', $e->getMessage(), [ 'status' => 400 ] );
 		}
 
 		return new WP_REST_Response( [ 'items' => $items ] );
