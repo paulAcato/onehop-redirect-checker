@@ -262,20 +262,12 @@
 		&:last-child {
 			border-block-end: 0;
 		}
-
-		&.is-unavailable {
-			color: $ink-muted;
-		}
 	}
 
 	&__swatch {
 		inline-size: 10px;
 		block-size: 10px;
 		border-radius: 3px;
-	}
-
-	.is-unavailable &__swatch {
-		opacity: 0.3;
 	}
 
 	&__name {
@@ -292,5 +284,24 @@
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 		text-align: end;
+	}
+
+	// The supported plugins that aren't active, in one line; their names are in the tooltip.
+	&__more {
+		display: flex;
+		gap: 0.25lh;
+		align-items: center;
+		margin-block: 0.25lh 0;
+		color: $ink-muted;
+		font-size: 12px;
+	}
+
+	&__info.components-button {
+		color: $ink-secondary;
+
+		&:hover,
+		&:focus-visible {
+			color: $accent;
+		}
 	}
 }

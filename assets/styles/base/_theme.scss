@@ -384,3 +384,9 @@ body.rdi-page {
 		}
 	}
 }
+
+// Core tooltips are one line; a longer explanation wraps instead of crossing the screen.
+.rdi-page .components-tooltip {
+	max-inline-size: min(22rem, calc(100vw - 2rem));
+	white-space: normal;
+}
