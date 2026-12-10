@@ -4,7 +4,7 @@ Tags: redirects, redirect loop, redirect chain, 301, seo
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.3.2
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -151,6 +151,14 @@ Rules are read in batches and analysed within a time budget. If a scan reaches t
 6. Leftover rules of an inactive plugin: review them, migrate them into an active plugin, or delete them.
 
 == Changelog ==
+
+= 1.4.0 =
+* New: every issue type can be fixed from the dashboard. Conflicts: choose the rule to keep, the others are switched off. Broken targets: point the rule that ends on the missing page to another URL on your site, or switch it off. Invalid regular expressions: switch the rule off.
+* New: a chain that runs into a loop, and chains or loops the automatic fix can't handle, can be fixed by pointing their first rule to a URL you choose.
+* New: fix many issues in one go. The button above the issue list fixes every chain and every rule to switch off in the current filter, after showing what each one becomes.
+* Issues with pattern rules (regular expression, prefix) get an "Edit in" button to the plugin that owns the rule.
+* Rules by plugin lists only the active plugins; the other supported plugins are named in a tooltip.
+* Dark mode: the labels in the fix dialogs are readable.
 
 = 1.3.2 =
 * The dashboard footer shows the plugin's version next to the WordPress version.
