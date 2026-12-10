@@ -4,7 +4,7 @@ Tags: redirects, redirect loop, redirect chain, 301, seo
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -151,6 +151,11 @@ Rules are read in batches and analysed within a time budget. If a scan reaches t
 6. Leftover rules of an inactive plugin: review them, migrate them into an active plugin, or delete them.
 
 == Changelog ==
+
+= 1.3.2 =
+* The dashboard footer shows the plugin's version instead of the WordPress version.
+* Dark mode: the switches in the settings are visible again, off and on.
+* Issues no longer make the page scroll sideways on narrow screens; long URLs wrap.
 
 = 1.3.1 =
 * Faster: front-end pages no longer read the plugin's settings from the database. Only wp-admin and WP-Cron check the scan schedule.
