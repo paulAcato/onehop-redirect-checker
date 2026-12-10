@@ -178,19 +178,14 @@ final class Admin_Page extends Singleton {
 	}
 
 	/**
-	 * Our screens only: the plugin's version in the footer (#footer-upgrade), not WordPress's.
+	 * Our screens only: the plugin's version before WordPress's in the footer (#footer-upgrade).
+	 *
+	 * @param string $content Core's footer text: the WordPress version or an update link (HTML).
 	 *
 	 * @return string
 	 */
-	public function footer_version(): string {
-		return esc_html(
-			sprintf(
-				/* translators: 1: plugin name, 2: plugin version number. */
-				__( '%1$s version %2$s', 'onehop-redirect-checker' ),
-				ONEHOP_REDIRECT_CHECKER_NAME,
-				ONEHOP_REDIRECT_CHECKER_VERSION
-			)
-		);
+	public function footer_version( $content ): string {
+		return 'Onehop: ' . esc_html( ONEHOP_REDIRECT_CHECKER_VERSION ) . ' | ' . $content;
 	}
 
 	/**

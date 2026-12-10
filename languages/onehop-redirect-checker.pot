@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T13:19:17+00:00\n"
+"POT-Creation-Date: 2026-12-10T13:26:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: onehop-redirect-checker\n"
@@ -51,13 +51,7 @@ msgstr ""
 msgid "%1$s: the dashboard assets are missing. Run %2$s in the plugin folder."
 msgstr ""
 
-#. translators: 1: plugin name, 2: plugin version number.
-#: admin/class-admin-page.php:189
-#, php-format
-msgid "%1$s version %2$s"
-msgstr ""
-
-#: admin/class-admin-page.php:227
+#: admin/class-admin-page.php:222
 msgid "Settings"
 msgstr ""
 

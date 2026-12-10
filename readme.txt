@@ -153,7 +153,7 @@ Rules are read in batches and analysed within a time budget. If a scan reaches t
 == Changelog ==
 
 = 1.3.2 =
-* The dashboard footer shows the plugin's version instead of the WordPress version.
+* The dashboard footer shows the plugin's version next to the WordPress version.
 * Dark mode: the switches in the settings are visible again, off and on.
 * Issues no longer make the page scroll sideways on narrow screens; long URLs wrap.
 
