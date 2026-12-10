@@ -106,7 +106,7 @@ final class Flush_Requests {
 	public static function approve( string $id ): array {
 		$request = self::pending();
 		if ( ! $request || ! hash_equals( (string) $request['id'], $id ) ) {
-			throw new \RuntimeException( __( 'This request is no longer waiting for approval.', 'onehop-redirect-checker' ), 404 ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+			throw new \RuntimeException( __( 'This request is no longer waiting for approval.', 'onehop-redirect-checker' ), 404 ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Shown as text.
 		}
 
 		$deleted = Retention::flush( (string) $request['scope'], false );

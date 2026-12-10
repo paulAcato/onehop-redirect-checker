@@ -147,7 +147,7 @@ final class Rank_Math implements Source, Writable, Purgeable {
 
 		[ $row_id, $index ] = self::split_id( $id );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		$row     = $wpdb->get_row( $wpdb->prepare( 'SELECT id, sources, url_to, header_code, status FROM %i WHERE id = %d', $wpdb->prefix . 'rank_math_redirections', $row_id ) );
 		$sources = $row ? self::safe_unserialize( $row->sources ) : null;
 		if ( ! $row || 'active' !== $row->status || ! is_array( $sources ) ) {
@@ -176,7 +176,7 @@ final class Rank_Math implements Source, Writable, Purgeable {
 
 		[ $row_id ] = self::split_id( $id );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		$ok = false !== $wpdb->update(
 			"{$wpdb->prefix}rank_math_redirections",
 			[
@@ -212,11 +212,11 @@ final class Rank_Math implements Source, Writable, Purgeable {
 		if ( count( $sources ) > 1 ) {
 			unset( $sources[ $index ] );
 			// Rank Math's own storage format (plain arrays only).
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- Rank Math stores its sources serialized.
 			$ok     = false !== $wpdb->update( $table, [ 'sources' => serialize( array_values( $sources ) ) ], [ 'id' => $row_id ], [ '%s' ], [ '%d' ] );
 			$result = $ok ? 'removed' : '';
 		} else {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 			$ok     = false !== $wpdb->update( $table, [ 'status' => 'inactive' ], [ 'id' => $row_id ], [ '%s' ], [ '%d' ] );
 			$result = $ok ? 'disabled' : '';
 		}
@@ -277,9 +277,9 @@ final class Rank_Math implements Source, Writable, Purgeable {
 			'ignore'     => $rule->case_sensitive ? '' : 'case',
 		];
 		// Rank Math's own storage format (plain arrays only).
-		$sources = serialize( [ $source ] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
+		$sources = serialize( [ $source ] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- Rank Math stores its sources serialized.
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		$ok = $wpdb->insert(
 			"{$wpdb->prefix}rank_math_redirections",
 			[
@@ -318,7 +318,7 @@ final class Rank_Math implements Source, Writable, Purgeable {
 		[ $row_id, $index ] = self::split_id( $id );
 		$table              = $wpdb->prefix . 'rank_math_redirections';
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		$sources = self::safe_unserialize( $wpdb->get_var( $wpdb->prepare( 'SELECT sources FROM %i WHERE id = %d', $table, $row_id ) ) );
 		$sources = is_array( $sources ) ? array_values( $sources ) : [];
 
@@ -328,9 +328,9 @@ final class Rank_Math implements Source, Writable, Purgeable {
 			return false !== $wpdb->update( $table, [ 'sources' => serialize( array_values( $sources ) ) ], [ 'id' => $row_id ], [ '%s' ], [ '%d' ] );
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		$wpdb->delete( $wpdb->prefix . 'rank_math_redirections_cache', [ 'redirection_id' => $row_id ], [ '%d' ] );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return (bool) $wpdb->delete( $table, [ 'id' => $row_id ], [ '%d' ] );
 	}
 
@@ -348,7 +348,7 @@ final class Rank_Math implements Source, Writable, Purgeable {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Explicit, confirmed clean-up of an inactive plugin.
 				$ok = false !== $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $table ) ) && $ok;
 			} else {
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 				$ok = false !== $wpdb->query( $wpdb->prepare( 'DELETE FROM %i', $table ) ) && $ok;
 			}
 		}

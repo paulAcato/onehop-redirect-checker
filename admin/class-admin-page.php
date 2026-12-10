@@ -122,21 +122,10 @@ final class Admin_Page extends Singleton {
 
 		$mode = $this->hooks[ $hook_suffix ];
 
+		add_filter( 'update_footer', [ $this, 'footer_version' ], 20 );
+
 		if ( ! Assets::enqueue_app() ) {
-			add_action(
-				'admin_notices',
-				static function () {
-					printf(
-						'<div class="notice notice-error"><p>%s</p></div>',
-						sprintf(
-							/* translators: 1: plugin name, 2: build command, npm run build. */
-							esc_html__( '%1$s: the dashboard assets are missing. Run %2$s in the plugin folder.', 'onehop-redirect-checker' ),
-							esc_html( ONEHOP_REDIRECT_CHECKER_NAME ),
-							'<code>npm run build</code>'
-						)
-					);
-				}
-			);
+			add_action( 'admin_notices', [ $this, 'missing_assets_notice' ] );
 			return;
 		}
 
@@ -171,6 +160,33 @@ final class Admin_Page extends Singleton {
 		);
 	}
 
+	/**
+	 * Shown on our screens when the built dashboard assets are missing.
+	 *
+	 * @return void
+	 */
+	public function missing_assets_notice(): void {
+		printf(
+			'<div class="notice notice-error"><p>%s</p></div>',
+			sprintf(
+				/* translators: 1: plugin name, 2: build command, npm run build. */
+				esc_html__( '%1$s: the dashboard assets are missing. Run %2$s in the plugin folder.', 'onehop-redirect-checker' ),
+				esc_html( ONEHOP_REDIRECT_CHECKER_NAME ),
+				'<code>npm run build</code>'
+			)
+		);
+	}
+
+	/**
+	 * Our screens only: the plugin's version before WordPress's in the footer (#footer-upgrade).
+	 *
+	 * @param string $content Core's footer text: the WordPress version or an update link (HTML).
+	 *
+	 * @return string
+	 */
+	public function footer_version( $content ): string {
+		return 'Onehop: ' . esc_html( ONEHOP_REDIRECT_CHECKER_VERSION ) . ' | ' . $content;
+	}
 
 	/**
 	 * Mark our screens, so the colour scheme (light/dark/contrast) can style the whole page.

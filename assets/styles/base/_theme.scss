@@ -261,6 +261,18 @@ body.rdi-page {
 				border-color: var(--rdi-border-strong) !important; // Core sets it inline-specific.
 			}
 
+			// Core draws the off thumb in a fixed near-black (invisible here) and the on thumb in
+			// white on our light accent. Its design tokens decide both, so set those per scheme.
+			.components-form-toggle {
+				--wpds-color-foreground-interactive-neutral: var(--rdi-ink);
+				--wpds-color-stroke-interactive-neutral: var(--rdi-border-strong);
+				--wpds-color-stroke-interactive-neutral-active: var(--rdi-ink-muted);
+				--wpds-color-background-interactive-brand-strong: var(--rdi-accent);
+				--wpds-color-foreground-interactive-brand-strong: var(--rdi-on-accent);
+				--wpds-color-stroke-interactive-neutral-disabled: var(--rdi-hairline);
+				--wpds-color-foreground-interactive-neutral-disabled: var(--rdi-border-strong);
+			}
+
 			.components-popover__content {
 				border-color: var(--rdi-hairline);
 				background: var(--rdi-surface);

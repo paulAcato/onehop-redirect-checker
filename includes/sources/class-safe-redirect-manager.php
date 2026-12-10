@@ -52,7 +52,7 @@ final class Safe_Redirect_Manager implements Source, Writable, Purgeable {
 		global $wpdb;
 
 		// Not wp_count_posts(): it returns nothing while SRM is inactive (post type unregistered).
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- The post type may be unregistered (SRM inactive), so no WP_Query; read live.
 		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE post_type = %s AND post_status = 'publish'", $wpdb->posts, self::POST_TYPE ) );
 	}
 
@@ -62,7 +62,7 @@ final class Safe_Redirect_Manager implements Source, Writable, Purgeable {
 	public function skipped(): int {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- The post type may be unregistered (SRM inactive), so no WP_Query; read live.
 		$all = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE post_type = %s AND post_status NOT IN ('auto-draft', 'trash')", $wpdb->posts, self::POST_TYPE ) );
 
 		return max( 0, $all - $this->count() );
@@ -281,7 +281,7 @@ final class Safe_Redirect_Manager implements Source, Writable, Purgeable {
 
 		unset( $drop_tables );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- The post type may be unregistered (SRM inactive), so no WP_Query; read live.
 		$ids = (array) $wpdb->get_col( $wpdb->prepare( 'SELECT ID FROM %i WHERE post_type = %s', $wpdb->posts, self::POST_TYPE ) );
 		foreach ( $ids as $post_id ) {
 			wp_delete_post( (int) $post_id, true );

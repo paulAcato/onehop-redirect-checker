@@ -119,7 +119,7 @@ final class Redirection implements Source, Writable, Purgeable {
 	public function find( string $id ): ?Rule {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		$row = $wpdb->get_row( $wpdb->prepare( "SELECT id, url, regex, action_code, action_data, status FROM %i WHERE id = %d AND match_type = 'url' AND action_type = 'url'", $wpdb->prefix . 'redirection_items', absint( $id ) ) );
 		if ( ! $row || 'enabled' !== $row->status ) {
 			return null;
@@ -137,7 +137,7 @@ final class Redirection implements Source, Writable, Purgeable {
 	public function retarget( string $id, string $to ): bool {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return false !== $wpdb->update( "{$wpdb->prefix}redirection_items", [ 'action_data' => $to ], [ 'id' => absint( $id ) ], [ '%s' ], [ '%d' ] );
 	}
 
@@ -149,7 +149,7 @@ final class Redirection implements Source, Writable, Purgeable {
 	public function disable( string $id ): string {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		$ok = false !== $wpdb->update( "{$wpdb->prefix}redirection_items", [ 'status' => 'disabled' ], [ 'id' => absint( $id ) ], [ '%s' ], [ '%d' ] );
 
 		return $ok ? 'disabled' : '';
@@ -211,7 +211,7 @@ final class Redirection implements Source, Writable, Purgeable {
 		global $wpdb;
 
 		$name = 'Migrated by ' . ONEHOP_REDIRECT_CHECKER_NAME;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this; read live, not cached.
 		$id = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE name = %s AND module_id = 1 LIMIT 1', $wpdb->prefix . 'redirection_groups', $name ) );
 		if ( $id ) {
 			return $id;
@@ -239,7 +239,7 @@ final class Redirection implements Source, Writable, Purgeable {
 	public function delete_stored( string $id ): bool {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return (bool) $wpdb->delete( $wpdb->prefix . 'redirection_items', [ 'id' => absint( $id ) ], [ '%d' ] );
 	}
 
@@ -264,7 +264,7 @@ final class Redirection implements Source, Writable, Purgeable {
 			return $ok;
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Another plugin's table, which has no API for this write.
 		return false !== $wpdb->query( $wpdb->prepare( 'DELETE FROM %i', $wpdb->prefix . 'redirection_items' ) );
 	}
 

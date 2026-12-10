@@ -1,16 +1,47 @@
+@use "sass:string";
 @use "../base/tokens" as *;
 
 .rdi-explorer {
 	scroll-margin-block-start: 2.625lh; // Clear the admin bar.
 }
 
+// Nested rounded corners: inner radius = outer radius − what lies between the edges (border +
+// padding), per axis, never below 0. inset() gives one axis; corner() joins two, elliptical when
+// they differ. Deeper levels start from their parent's axes.
+@function inset($outer, $spacing) {
+	@return max(0rem, calc(#{$outer} - (#{$spacing})));
+}
+
+@function corner($x, $y: $x) {
+	@if $x == $y {
+		@return $x;
+	}
+
+	@return string.unquote("#{$x} / #{$y}");
+}
+
+$tabs-radius: 10px;
+$tabs-padding: 0.25lh;
+$issue-radius: 10px;
+$issue-border: 1px;
+$issue-padding-block: 0.75lh;
+$issue-padding-inline: 1lh;
+$hops-padding: 0.5lh;
+$live-border: 1px;
+$live-padding-block: 0.5lh;
+$live-padding-inline: 0.625lh;
+
+// Panels directly inside an issue card (hop path, live result, confirm bar).
+$panel-radius-x: inset($issue-radius, "#{$issue-border} + #{$issue-padding-inline}");
+$panel-radius-y: inset($issue-radius, "#{$issue-border} + #{$issue-padding-block}");
+
 .rdi-tabs {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.25lh;
 	margin-block-end: 0.75lh;
-	padding: 0.25lh;
-	border-radius: 10px;
+	padding: $tabs-padding;
+	border-radius: $tabs-radius;
 	background: $plane;
 
 	&__tab {
@@ -20,7 +51,7 @@
 		padding-block: 0.375lh;
 		padding-inline: 0.625lh;
 		border: 0;
-		border-radius: 7px;
+		border-radius: inset($tabs-radius, $tabs-padding);
 		background: none;
 		color: $ink-secondary;
 		font: inherit;
@@ -95,8 +126,10 @@
 	}
 }
 
+// minmax(0, 1fr), not the implicit auto column: a long URL must wrap, not widen the page.
 .rdi-issues {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 0.5lh;
 
 	&[aria-busy="true"] {
@@ -164,11 +197,13 @@
 .rdi-issue {
 	position: relative;
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 0.625lh;
-	padding-block: 0.75lh;
-	padding-inline: 1lh;
-	border: 1px solid $hairline;
-	border-radius: 10px;
+	overflow-wrap: anywhere;
+	padding-block: $issue-padding-block;
+	padding-inline: $issue-padding-inline;
+	border: $issue-border solid $hairline;
+	border-radius: $issue-radius;
 	background: $surface;
 
 	&::before {
@@ -251,8 +286,8 @@
 	gap: 0.375lh;
 	align-items: center;
 	margin: 0;
-	padding: 0.5lh;
-	border-radius: $radius-small;
+	padding: $hops-padding;
+	border-radius: corner($panel-radius-x, $panel-radius-y);
 	background: $plane;
 	list-style: none;
 
@@ -272,7 +307,7 @@
 		padding-block: 0.25lh;
 		padding-inline: 0.5lh;
 		border: 1px solid $hairline;
-		border-radius: 6px;
+		border-radius: corner(inset($panel-radius-x, $hops-padding), inset($panel-radius-y, $hops-padding));
 		background: $surface;
 
 		code {
@@ -344,10 +379,10 @@
 }
 
 .rdi-live {
-	padding-block: 0.5lh;
-	padding-inline: 0.625lh;
-	border: 1px solid $hairline;
-	border-radius: $radius-small;
+	padding-block: $live-padding-block;
+	padding-inline: $live-padding-inline;
+	border: $live-border solid $hairline;
+	border-radius: corner($panel-radius-x, $panel-radius-y);
 
 	&--ok {
 		border-color: $good-border;
@@ -405,7 +440,7 @@
 	&__status {
 		min-inline-size: 34px;
 		padding-inline: 0.375lh;
-		border-radius: 4px;
+		border-radius: corner(inset($panel-radius-x, "#{$live-border} + #{$live-padding-inline}"), inset($panel-radius-y, "#{$live-border} + #{$live-padding-block}"));
 		background: $plane;
 		font-size: 11.5px;
 		font-weight: 600;
@@ -457,7 +492,7 @@
 		padding-block: 0.5lh;
 		padding-inline: 0.75lh;
 		border: 1px solid $warning-border;
-		border-radius: $radius-small;
+		border-radius: corner($panel-radius-x, $panel-radius-y);
 		background: $warning-wash;
 		font-size: 13px;
 
